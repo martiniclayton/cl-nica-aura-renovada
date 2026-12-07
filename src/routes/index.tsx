@@ -2,9 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Check, Quote } from "lucide-react";
 
 import afterAsset from "@/assets/after.jpg.asset.json";
-import bannerAsset from "@/assets/banner.jpg.asset.json";
 import beforeAsset from "@/assets/before.jpg.asset.json";
-import ctaAsset from "@/assets/cta.jpg.asset.json";
 import doctorAsset from "@/assets/doctor.jpg.asset.json";
 import gallery1Asset from "@/assets/gallery-1.jpg.asset.json";
 import gallery2Asset from "@/assets/gallery-2.jpg.asset.json";
@@ -13,6 +11,7 @@ import gallery4Asset from "@/assets/gallery-4.jpg.asset.json";
 import { BeforeAfter } from "@/components/aura/before-after";
 import { HeroVideo } from "@/components/aura/hero-video";
 import { Marquee } from "@/components/aura/marquee";
+import { ParallaxImage } from "@/components/aura/parallax-image";
 import { SiteNav } from "@/components/aura/site-nav";
 import { BookingProvider, useBooking } from "@/components/aura/booking";
 import {
@@ -259,15 +258,8 @@ function QuoteBanner() {
     <section className="py-16 md:py-24">
       <div className={CONTAINER}>
         <figure className="reveal relative isolate flex min-h-[340px] items-center justify-center overflow-hidden rounded-[20px] px-6 py-16 sm:min-h-[420px] sm:px-12">
-          <img
-            src={bannerAsset.url}
-            alt=""
-            loading="lazy"
-            width={1904}
-            height={816}
-            className="absolute inset-0 -z-20 size-full object-cover"
-          />
-          <div aria-hidden="true" className="bg-scrim-soft absolute inset-0 -z-10" />
+          <ParallaxImage src="/media/banner-pele-natural.jpg" width={1920} height={1280} />
+          <div aria-hidden="true" className="bg-scrim-strong absolute inset-0 -z-10" />
           <blockquote className="type-statement max-w-3xl text-center text-primary-foreground">
             Quando o cuidado é verdadeiro, o resultado não chama atenção para a técnica — ilumina
             você.
@@ -450,14 +442,7 @@ function FinalCta() {
     <section className="pb-16 md:pb-24">
       <div className={CONTAINER}>
         <div className="reveal relative isolate flex min-h-[380px] flex-col items-center justify-center gap-6 overflow-hidden rounded-[20px] px-6 py-16 text-center sm:min-h-[460px] sm:px-12">
-          <img
-            src={ctaAsset.url}
-            alt=""
-            loading="lazy"
-            width={1904}
-            height={816}
-            className="absolute inset-0 -z-20 size-full object-cover"
-          />
+          <ParallaxImage src="/media/banner-avaliacao.jpg" width={1920} height={1280} />
           <div aria-hidden="true" className="bg-scrim-soft absolute inset-0 -z-10" />
           <span className="type-eyebrow text-primary-foreground/80">Avaliação Individualizada</span>
           <h2 className="type-headline max-w-2xl text-primary-foreground">

@@ -36,6 +36,7 @@ use the editor.
 - Booking opens through `useBooking().openBooking(treatment?)` from `booking.tsx`; requests go to WhatsApp via `buildWhatsAppUrl`. Why: single booking entry point.
 - The specialties filter is the `categoria` search param on `/`. Why: filters live in the URL.
 - Images are CDN pointers in `src/assets/*.asset.json`. Why: no binaries in the repo.
-- Exception: the hero video and its poster are real files in `public/media/`, played by `HeroVideo` (`hero-video.tsx`). Why: the owner wants them to ship with the site on any host (e.g. Netlify).
+- Exception: media the owner uploads (hero video and poster, banner photos) are real files in `public/media/`. Why: the owner wants them to ship with the site on any host (e.g. Netlify).
+- Banner backgrounds use `ParallaxImage` (`parallax-image.tsx`) under a `bg-scrim-*` overlay; bright photos take `bg-scrim-strong`. Why: white text must stay readable and the motion must respect reduced-motion.
 - Looping strips use `Marquee` (`marquee.tsx`): CSS loop with a pause button, off under reduced motion. Why: moving content must be stoppable.
 - Header links live in `HEADER_LINKS` (`content.ts`), rendered by `SiteNav`, which turns frosted once the page scrolls. Why: one nav source.
