@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Page sections and shared pieces live in `src/components/aura/`; copy and contact data in `content.ts`. Why: one place to edit text.
+- Design tokens and the `type-*` fluid type utilities live in `src/styles.css`; components use them, never hard-coded colors or ad-hoc heading sizes. Why: keeps proportions consistent.
+- Booking opens through `useBooking().openBooking(treatment?)` from `booking.tsx`; requests go to WhatsApp via `buildWhatsAppUrl`. Why: single booking entry point.
+- The specialties filter is the `categoria` search param on `/`. Why: filters live in the URL.
+- Images are CDN pointers in `src/assets/*.asset.json`. Why: no binaries in the repo.
