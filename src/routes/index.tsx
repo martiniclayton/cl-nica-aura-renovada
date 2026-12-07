@@ -10,8 +10,8 @@ import gallery1Asset from "@/assets/gallery-1.jpg.asset.json";
 import gallery2Asset from "@/assets/gallery-2.jpg.asset.json";
 import gallery3Asset from "@/assets/gallery-3.jpg.asset.json";
 import gallery4Asset from "@/assets/gallery-4.jpg.asset.json";
-import heroAsset from "@/assets/hero.jpg.asset.json";
 import { BeforeAfter } from "@/components/aura/before-after";
+import { HeroVideo } from "@/components/aura/hero-video";
 import { Marquee } from "@/components/aura/marquee";
 import { SiteNav } from "@/components/aura/site-nav";
 import { BookingProvider, useBooking } from "@/components/aura/booking";
@@ -98,13 +98,11 @@ function Hero() {
   return (
     <section className="px-3 pt-3 sm:px-5 sm:pt-5">
       <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-center overflow-hidden rounded-[20px] sm:h-[calc(100svh-2.5rem)]">
-        <img
-          src={heroAsset.url}
-          alt="Paciente recebendo procedimento facial em clínica de estética."
-          fetchPriority="high"
-          width={1600}
-          height={1067}
-          className="absolute inset-0 -z-20 size-full object-cover object-[64%_42%]"
+        <HeroVideo
+          src="/media/clinica-aura-hero.mp4"
+          poster="/media/clinica-aura-hero-poster.jpg"
+          label="Paciente recebendo procedimento facial em clínica de estética."
+          className="object-[64%_42%]"
         />
         <div aria-hidden="true" className="bg-scrim-hero absolute inset-0 -z-10" />
 
