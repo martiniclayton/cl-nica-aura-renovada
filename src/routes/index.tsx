@@ -12,6 +12,8 @@ import gallery3Asset from "@/assets/gallery-3.jpg.asset.json";
 import gallery4Asset from "@/assets/gallery-4.jpg.asset.json";
 import heroAsset from "@/assets/hero.jpg.asset.json";
 import { BeforeAfter } from "@/components/aura/before-after";
+import { Marquee } from "@/components/aura/marquee";
+import { SiteNav } from "@/components/aura/site-nav";
 import { BookingProvider, useBooking } from "@/components/aura/booking";
 import {
   CLINIC,
@@ -58,6 +60,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <BookingProvider>
+      <SiteNav />
       <main id="inicio">
         <Hero />
         <ProceduresStrip />
@@ -94,7 +97,7 @@ function BookButton({
 function Hero() {
   return (
     <section className="px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className="relative isolate mx-auto flex min-h-[560px] h-[calc(100svh-1.5rem)] max-h-[820px] w-full max-w-[1400px] flex-col justify-between overflow-hidden rounded-[20px] sm:h-[calc(100svh-2.5rem)]">
+      <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-center overflow-hidden rounded-[20px] sm:h-[calc(100svh-2.5rem)]">
         <img
           src={heroAsset.url}
           alt="Paciente recebendo procedimento facial em clínica de estética."
@@ -105,13 +108,10 @@ function Hero() {
         />
         <div aria-hidden="true" className="bg-scrim-hero absolute inset-0 -z-10" />
 
-        <header className="flex items-center justify-between p-6 sm:p-9 lg:p-12">
-          <span className="text-lg font-medium tracking-tight text-primary-foreground sm:text-xl">
+        <div className="flex max-w-3xl flex-col items-center gap-7 px-6 pt-16 text-center sm:gap-8 sm:px-9">
+          <span className="type-eyebrow animate-in fade-in-0 fill-mode-both text-primary-foreground/85 duration-700">
             {CLINIC.name}
           </span>
-        </header>
-
-        <div className="flex max-w-3xl flex-col items-start gap-7 p-6 sm:gap-8 sm:p-9 lg:p-12">
           <h1 className="type-display animate-in fade-in-0 slide-in-from-bottom-4 fill-mode-both text-primary-foreground duration-700 ease-calm">
             Naturalidade, cuidado e precisão em cada detalhe
           </h1>
@@ -128,18 +128,26 @@ function Hero() {
 function ProceduresStrip() {
   return (
     <section aria-label="Tratamentos e procedimentos da clínica" className="border-b border-border">
-      <div className={CONTAINER}>
-        <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 py-7 sm:gap-x-10 sm:py-8">
-          {PROCEDURES_STRIP.map((name) => (
-            <li
-              key={name}
-              className="text-[0.8125rem] font-medium tracking-[0.02em] text-muted-foreground transition-colors duration-200 hover:text-foreground"
-            >
-              {name}
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Marquee
+        label="faixa de procedimentos"
+        durationSeconds={48}
+        fadeEdges
+        buttonClassName="top-1/2 right-3 -translate-y-1/2 sm:right-5"
+      >
+        {() => (
+          <ul className="flex shrink-0 items-center py-7 sm:py-8">
+            {[...PROCEDURES_STRIP, ...PROCEDURES_STRIP, ...PROCEDURES_STRIP].map((name, index) => (
+              <li
+                key={`${name}-${index}`}
+                className="flex shrink-0 items-center gap-8 pr-8 text-[0.8125rem] font-medium tracking-[0.02em] whitespace-nowrap text-muted-foreground sm:gap-12 sm:pr-12"
+              >
+                {name}
+                <span aria-hidden="true" className="size-1 rounded-full bg-input" />
+              </li>
+            ))}
+          </ul>
+        )}
+      </Marquee>
     </section>
   );
 }
@@ -184,23 +192,30 @@ const GALLERY = [
 function Gallery() {
   return (
     <section aria-label="Galeria de procedimentos realizados" className="pb-16 md:pb-24">
-      <div className={`${CONTAINER} grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5`}>
-        {GALLERY.map((photo) => (
-          <div
-            key={photo.src}
-            className="reveal group aspect-[3/4] overflow-hidden rounded-[20px] bg-muted"
-          >
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              loading="lazy"
-              width={1104}
-              height={1472}
-              className="size-full object-cover transition-transform duration-700 ease-calm group-hover:scale-[1.04]"
-            />
-          </div>
-        ))}
-      </div>
+      <Marquee
+        label="galeria de fotos"
+        durationSeconds={60}
+        buttonClassName="right-3 bottom-3 sm:right-5 sm:bottom-5"
+      >
+        {(isCopy) =>
+          [...GALLERY, ...GALLERY].map((photo, index) => (
+            <div
+              key={`${photo.src}-${index}`}
+              className="aspect-[3/4] w-[62vw] shrink-0 overflow-hidden bg-muted sm:w-[36vw] lg:w-[24vw]"
+            >
+              <img
+                src={photo.src}
+                alt={isCopy || index >= GALLERY.length ? "" : photo.alt}
+                loading="lazy"
+                width={1104}
+                height={1472}
+                draggable={false}
+                className="size-full object-cover"
+              />
+            </div>
+          ))
+        }
+      </Marquee>
     </section>
   );
 }

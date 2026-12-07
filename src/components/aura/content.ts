@@ -132,3 +132,11 @@ export const NAV_LINKS = [
   { label: "Depoimentos", href: "#depoimentos" },
   { label: "Dúvidas Frequentes", href: "#faq" },
 ] as const;
+
+export const HEADER_LINKS = [
+  { label: "Resultados", href: "#resultados" },
+  { label: "Especialidades", href: "#procedimentos" },
+  { label: "Como Funciona", href: "#clinica" },
+  { label: "Sobre a Clínica", href: "#sobre-clinica" },
+  { label: "FAQ", href: "#faq" },
+] as const;
