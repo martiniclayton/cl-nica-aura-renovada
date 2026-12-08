@@ -1,13 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Quote } from "lucide-react";
 
-import afterAsset from "@/assets/after.jpg.asset.json";
-import beforeAsset from "@/assets/before.jpg.asset.json";
-import doctorAsset from "@/assets/doctor.jpg.asset.json";
-import gallery1Asset from "@/assets/gallery-1.jpg.asset.json";
-import gallery2Asset from "@/assets/gallery-2.jpg.asset.json";
-import gallery3Asset from "@/assets/gallery-3.jpg.asset.json";
-import gallery4Asset from "@/assets/gallery-4.jpg.asset.json";
 import { BeforeAfter } from "@/components/aura/before-after";
 import { HeroVideo } from "@/components/aura/hero-video";
 import { Marquee } from "@/components/aura/marquee";
@@ -164,8 +157,8 @@ function Results() {
 
         <div className="reveal flex flex-col gap-4 lg:col-span-7">
           <BeforeAfter
-            beforeSrc={beforeAsset.url}
-            afterSrc={afterAsset.url}
+            beforeSrc="/media/resultado-antes.jpg"
+            afterSrc="/media/resultado-depois.jpg"
             beforeAlt="Antes do protocolo de cuidado facial individualizado"
             afterAlt="Depois do protocolo de cuidado facial individualizado"
           />
@@ -180,10 +173,10 @@ function Results() {
 }
 
 const GALLERY = [
-  { src: gallery1Asset.url, alt: "Avaliação clínica facial individualizada em consultório" },
-  { src: gallery2Asset.url, alt: "Preparo e hidratação da pele antes do protocolo" },
-  { src: gallery3Asset.url, alt: "Equipamento de ultrassom microfocado preparado para atendimento" },
-  { src: gallery4Asset.url, alt: "Sessão de drenagem facial e cuidado pós-procedimento" },
+  { src: "/media/galeria-1.jpg", alt: "Avaliação clínica facial individualizada em consultório" },
+  { src: "/media/galeria-2.jpg", alt: "Preparo e hidratação da pele antes do protocolo" },
+  { src: "/media/galeria-3.jpg", alt: "Equipamento de ultrassom microfocado preparado para atendimento" },
+  { src: "/media/galeria-4.jpg", alt: "Sessão de drenagem facial e cuidado pós-procedimento" },
 ];
 
 function Gallery() {
@@ -277,7 +270,7 @@ function About() {
         <div className="reveal flex flex-col gap-5 lg:col-span-5">
           <div className="aspect-[4/5] overflow-hidden rounded-[20px] bg-muted">
             <img
-              src={doctorAsset.url}
+              src="/media/dra-helena-vasconcelos.jpg"
               alt="Dra. Helena Vasconcelos, médica responsável pela Clínica Aura"
               loading="lazy"
               width={1104}
