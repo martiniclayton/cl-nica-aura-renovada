@@ -22,42 +22,56 @@ export const TREATMENTS: ReadonlyArray<{
   title: string;
   category: TreatmentCategory;
   description: string;
+  image: string;
+  imageAlt: string;
 }> = [
   {
     title: "Bioestimuladores de Colágeno",
     category: "facial",
     description:
       "Estímulo gradual da firmeza e elasticidade cutânea, promovendo sustentação e viço de forma progressiva.",
+    image: "/media/tratamento-bioestimuladores-colageno.jpg",
+    imageAlt: "Médica marcando pontos de aplicação no rosto de uma paciente",
   },
   {
     title: "Harmonização Sutil",
     category: "facial",
     description:
       "Equilíbrio de proporções e contorno facial com preenchimento estratégico e respeito absoluto aos traços naturais.",
+    image: "/media/tratamento-harmonizacao-sutil.jpg",
+    imageAlt: "Médica avaliando o contorno do rosto de uma paciente",
   },
   {
     title: "Toxina Botulínica",
     category: "facial",
     description:
       "Suavização de linhas dinâmicas de expressão preservando a leveza do olhar e a naturalidade dos movimentos.",
+    image: "/media/tratamento-toxina-botulinica.jpg",
+    imageAlt: "Avaliação das linhas de expressão na testa de uma paciente",
   },
   {
     title: "Bioestimulação Corporal",
     category: "corporal",
     description:
       "Protocolos voltados à firmeza e melhora da qualidade dérmica em áreas como abdômen, braços e glúteos.",
+    image: "/media/tratamento-bioestimulacao-corporal.jpg",
+    imageAlt: "Profissional avaliando a pele do braço de uma paciente",
   },
   {
     title: "Ultrassom Microfocado",
     category: "corporal",
     description:
       "Tecnologia não invasiva para sustentação tecidual, redução de flacidez localizada e definição de contorno.",
+    image: "/media/tratamento-ultrassom-microfocado.jpg",
+    imageAlt: "Equipamento de ultrassom microfocado ao lado da maca",
   },
   {
     title: "Revitalização e Drenagem",
     category: "corporal",
     description:
       "Associação personalizada de drenagem clínica e ativos para reduzir retenção e uniformizar a textura da pele.",
+    image: "/media/tratamento-revitalizacao-drenagem.jpg",
+    imageAlt: "Mãos preparando ativos para a sessão de drenagem",
   },
 ];
 

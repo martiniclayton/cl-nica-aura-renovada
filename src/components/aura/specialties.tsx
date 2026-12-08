@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 
 import { useBooking } from "./booking";
 import { CATEGORY_LABEL, TREATMENTS, type TreatmentCategory } from "./content";
+import { PillButton } from "./pill-button";
 import { CONTAINER, SectionHeading } from "./section-heading";
 
 const routeApi = getRouteApi("/");
@@ -22,9 +23,7 @@ export function Specialties() {
   const { openBooking } = useBooking();
   const active: Filter = categoria ?? "todos";
 
-  const visible = TREATMENTS.map((item, index) => ({ ...item, number: index + 1 })).filter(
-    (item) => active === "todos" || item.category === active,
-  );
+  const visible = TREATMENTS.filter((item) => active === "todos" || item.category === active);
 
   const select = (value: Filter) => {
     void navigate({
@@ -78,31 +77,39 @@ export function Specialties() {
               className="animate-in fade-in-0 slide-in-from-bottom-3 fill-mode-both duration-500 ease-calm"
               style={{ animationDelay: `${index * 60}ms` }}
             >
-              <article className="group flex h-full flex-col rounded-[20px] border border-border bg-card p-6 transition-[border-color,box-shadow,transform] duration-500 ease-calm hover:-translate-y-1 hover:border-input hover:shadow-[0_18px_40px_-24px_color-mix(in_oklab,var(--primary)_28%,transparent)] sm:p-7">
-                <div className="flex items-center justify-between">
-                  <span className="type-eyebrow text-muted-foreground">
+              <article className="group flex h-full flex-col rounded-[20px] border border-border bg-card p-3 transition-[border-color,box-shadow,transform] duration-500 ease-calm hover:-translate-y-1 hover:border-input hover:shadow-[0_18px_40px_-24px_color-mix(in_oklab,var(--primary)_28%,transparent)]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-muted">
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-full object-cover transition-transform duration-700 ease-calm group-hover:scale-[1.03]"
+                  />
+                  <span className="type-eyebrow absolute left-3 top-3 inline-flex h-7 items-center rounded-full bg-card px-3 text-foreground shadow-sm">
                     {CATEGORY_LABEL[item.category]}
                   </span>
-                  <span className="type-eyebrow text-muted-foreground/70">
-                    {String(item.number).padStart(2, "0")}
-                  </span>
                 </div>
-                <h3 className="type-title mt-8 text-foreground">{item.title}</h3>
-                <p className="type-small mt-3 text-muted-foreground">{item.description}</p>
-                <div className="mt-8 border-t border-border pt-5">
-                  <button
-                    type="button"
-                    onClick={() => openBooking(item.title)}
-                    aria-label={`Agendar avaliação para ${item.title}`}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full text-sm font-medium text-foreground transition-colors duration-200 hover:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
-                  >
-                    Agendar avaliação
-                    <ArrowRight
-                      className="size-4 transition-transform duration-300 ease-calm group-hover:translate-x-1"
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                  </button>
+                <div className="flex flex-1 flex-col px-3 pb-3 pt-6 sm:px-4 sm:pb-4">
+                  <h3 className="type-title text-foreground">{item.title}</h3>
+                  <p className="type-small mt-2 text-muted-foreground">{item.description}</p>
+                  <div className="mt-auto pt-6">
+                    <PillButton
+                      variant="outline"
+                      onClick={() => openBooking(item.title)}
+                      aria-label={`Agendar avaliação para ${item.title}`}
+                      className="h-11 px-6"
+                    >
+                      Agendar avaliação
+                      <ArrowRight
+                        className="size-4 transition-transform duration-300 ease-calm group-hover:translate-x-1"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                    </PillButton>
+                  </div>
                 </div>
               </article>
             </li>
