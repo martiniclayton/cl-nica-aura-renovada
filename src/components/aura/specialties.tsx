@@ -77,39 +77,36 @@ export function Specialties() {
               className="animate-in fade-in-0 slide-in-from-bottom-3 fill-mode-both duration-500 ease-calm"
               style={{ animationDelay: `${index * 60}ms` }}
             >
-              <article className="group flex h-full flex-col rounded-[20px] border border-border bg-card p-3 transition-[border-color,box-shadow,transform] duration-500 ease-calm hover:-translate-y-1 hover:border-input hover:shadow-[0_18px_40px_-24px_color-mix(in_oklab,var(--primary)_28%,transparent)]">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-muted">
-                  <img
-                    src={item.image}
-                    alt={item.imageAlt}
-                    width={1200}
-                    height={900}
-                    loading="lazy"
-                    decoding="async"
-                    className="size-full object-cover transition-transform duration-700 ease-calm group-hover:scale-[1.03]"
-                  />
-                  <span className="type-eyebrow absolute left-3 top-3 inline-flex h-7 items-center rounded-full bg-card px-3 text-foreground shadow-sm">
-                    {CATEGORY_LABEL[item.category]}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col px-3 pb-3 pt-6 sm:px-4 sm:pb-4">
-                  <h3 className="type-title text-foreground">{item.title}</h3>
-                  <p className="type-small mt-2 text-muted-foreground">{item.description}</p>
-                  <div className="mt-auto pt-6">
-                    <PillButton
-                      variant="outline"
-                      onClick={() => openBooking(item.title)}
-                      aria-label={`Agendar avaliação para ${item.title}`}
-                      className="h-11 px-6"
-                    >
-                      Agendar avaliação
-                      <ArrowRight
-                        className="size-4 transition-transform duration-300 ease-calm group-hover:translate-x-1"
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                      />
-                    </PillButton>
-                  </div>
+              <article className="group relative isolate flex aspect-[4/5] min-h-[440px] w-full flex-col justify-end overflow-hidden rounded-[20px] bg-muted">
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  width={1200}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-calm group-hover:scale-[1.04]"
+                />
+                <div aria-hidden="true" className="bg-scrim-card absolute inset-0 -z-10" />
+                <span className="type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full bg-card px-3 text-foreground shadow-sm">
+                  {CATEGORY_LABEL[item.category]}
+                </span>
+                <div className="flex flex-col gap-2 p-6 text-primary-foreground sm:p-7">
+                  <h3 className="type-title">{item.title}</h3>
+                  <p className="type-small text-primary-foreground/85">{item.description}</p>
+                  <PillButton
+                    variant="light"
+                    onClick={() => openBooking(item.title)}
+                    aria-label={`Agendar avaliação para ${item.title}`}
+                    className="mt-4 h-11 self-start px-6"
+                  >
+                    Agendar avaliação
+                    <ArrowRight
+                      className="size-4 transition-transform duration-300 ease-calm group-hover:translate-x-1"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                  </PillButton>
                 </div>
               </article>
             </li>

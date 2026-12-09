@@ -58,6 +58,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-rating: var(--rating);
   --color-ring-offset-background: var(--background);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -119,6 +120,15 @@
   --scrim-soft: linear-gradient(to top, oklch(0 0 0 / 0.62), oklch(0 0 0 / 0.34));
   /* For bright, near-white photos under white text */
   --scrim-strong: linear-gradient(to top, oklch(0 0 0 / 0.66), oklch(0 0 0 / 0.56));
+  /* Under text laid over the lower part of a photo card */
+  --scrim-card: linear-gradient(
+    to top,
+    oklch(0 0 0 / 0.86) 0%,
+    oklch(0 0 0 / 0.6) 34%,
+    oklch(0 0 0 / 0) 68%
+  );
+  /* Review stars */
+  --rating: oklch(0.79 0.16 82);
   --ease-calm: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -242,6 +252,10 @@
 
 @utility bg-scrim-soft {
   background-image: var(--scrim-soft);
+}
+
+@utility bg-scrim-card {
+  background-image: var(--scrim-card);
 }
 
 @utility bg-scrim-strong {

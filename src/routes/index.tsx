@@ -1,18 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Quote } from "lucide-react";
+import { Check } from "lucide-react";
 
 import { BeforeAfter } from "@/components/aura/before-after";
+import { ClinicTour } from "@/components/aura/clinic-tour";
+import { Doctor } from "@/components/aura/doctor";
 import { HeroVideo } from "@/components/aura/hero-video";
+import { Location } from "@/components/aura/location";
 import { Marquee } from "@/components/aura/marquee";
 import { ParallaxImage } from "@/components/aura/parallax-image";
 import { SiteNav } from "@/components/aura/site-nav";
+import { Testimonials } from "@/components/aura/testimonials";
 import { BookingProvider, useBooking } from "@/components/aura/booking";
 import {
   CLINIC,
   DIFFERENTIALS,
   FAQS,
+  LOCATION,
   NAV_LINKS,
   PROCEDURES_STRIP,
+  RESULTS_GALLERY,
   STEPS,
   type TreatmentCategory,
 } from "@/components/aura/content";
@@ -59,11 +65,14 @@ function Index() {
         <Results />
         <Specialties />
         <Gallery />
+        <Doctor />
+        <ClinicTour />
         <HowItWorks />
         <QuoteBanner />
         <About />
         <Testimonials />
         <Faq />
+        <Location />
         <FinalCta />
       </main>
       <Footer />
@@ -172,37 +181,40 @@ function Results() {
   );
 }
 
-const GALLERY = [
-  { src: "/media/galeria-1.jpg", alt: "Avaliação clínica facial individualizada em consultório" },
-  { src: "/media/galeria-2.jpg", alt: "Preparo e hidratação da pele antes do protocolo" },
-  { src: "/media/galeria-3.jpg", alt: "Equipamento de ultrassom microfocado preparado para atendimento" },
-  { src: "/media/galeria-4.jpg", alt: "Sessão de drenagem facial e cuidado pós-procedimento" },
-];
-
 function Gallery() {
   return (
-    <section aria-label="Galeria de procedimentos realizados" className="pb-16 md:pb-24">
+    <section id="resultados-reais" aria-label="Resultados reais" className="pb-16 md:pb-24">
+      <div className={CONTAINER}>
+        <SectionHeading eyebrow="Galeria" title="Resultados reais" className="reveal mb-10 md:mb-14">
+          Registros de procedimentos realizados na clínica, sempre com naturalidade e respeito aos
+          traços de cada paciente. Arraste para o lado para ver mais.
+        </SectionHeading>
+      </div>
       <Marquee
         label="galeria de fotos"
         durationSeconds={60}
-        buttonClassName="right-3 bottom-3 sm:right-5 sm:bottom-5"
+        draggable
+        buttonClassName="top-3 right-3 sm:top-5 sm:right-5"
       >
         {(isCopy) =>
-          [...GALLERY, ...GALLERY].map((photo, index) => (
-            <div
+          [...RESULTS_GALLERY, ...RESULTS_GALLERY].map((photo, index) => (
+            <figure
               key={`${photo.src}-${index}`}
-              className="aspect-[3/4] w-[62vw] shrink-0 overflow-hidden bg-muted sm:w-[36vw] lg:w-[24vw]"
+              className="relative aspect-[3/4] w-[62vw] shrink-0 overflow-hidden bg-muted sm:w-[36vw] lg:w-[24vw]"
             >
               <img
                 src={photo.src}
-                alt={isCopy || index >= GALLERY.length ? "" : photo.alt}
+                alt={isCopy || index >= RESULTS_GALLERY.length ? "" : photo.alt}
                 loading="lazy"
                 width={1104}
                 height={1472}
                 draggable={false}
-                className="size-full object-cover"
+                className="pointer-events-none size-full object-cover"
               />
-            </div>
+              <figcaption className="absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full bg-card/90 px-4 text-[0.8125rem] font-medium text-foreground shadow-sm backdrop-blur-md sm:bottom-5 sm:left-5">
+                {photo.caption}
+              </figcaption>
+            </figure>
           ))
         }
       </Marquee>
@@ -320,83 +332,6 @@ function About() {
   );
 }
 
-function Testimonials() {
-  return (
-    <section id="depoimentos" className="border-y border-border bg-card py-16 md:py-24">
-      <div className={CONTAINER}>
-        <SectionHeading
-          eyebrow="Depoimentos de Pacientes"
-          title="O que dizem sobre nós"
-          className="reveal"
-        >
-          Relatos de quem já passou pelo atendimento e acompanhou cada etapa com tranquilidade,
-          escuta e clareza.
-        </SectionHeading>
-
-        <div className="mt-10 grid gap-4 md:mt-14 lg:grid-cols-12 lg:gap-5">
-          <article className="reveal flex flex-col justify-between gap-10 rounded-[20px] border border-border bg-background p-7 text-foreground sm:p-10 lg:col-span-7">
-            <div className="flex flex-col gap-7">
-              <div className="flex items-center justify-between gap-4">
-                <Quote className="size-6 text-muted-foreground" strokeWidth={1.25} aria-hidden="true" />
-                <span className="type-eyebrow text-right text-muted-foreground">
-                  Avaliação e Protocolo Facial
-                </span>
-              </div>
-              <blockquote className="text-[clamp(1.0625rem,0.95rem+0.5vw,1.3125rem)] leading-[1.6] font-light text-pretty">
-                “Na minha primeira consulta, eu ainda tinha receio de ficar com o rosto marcado ou
-                artificial. A Dra. Helena analisou minhas expressões em movimento, explicou o porquê
-                de cada etapa do protocolo e até descartou procedimentos que eu achava que precisava.
-                O processo todo durou cerca de quarenta minutos, com muita calma, e semanas depois o
-                resultado apareceu de forma tão gradual que parecia apenas uma pele bem descansada.”
-              </blockquote>
-            </div>
-            <footer className="flex items-end justify-between gap-4 border-t border-border pt-6">
-              <div className="flex min-w-0 flex-col gap-1">
-                <span className="type-title">Camila Rezende</span>
-                <span className="type-small text-muted-foreground">Bioestimuladores e toxina botulínica</span>
-              </div>
-              <span className="type-eyebrow shrink-0 text-muted-foreground">Paciente</span>
-            </footer>
-          </article>
-
-          <div className="flex flex-col gap-4 lg:col-span-5 lg:gap-5">
-            {[
-              {
-                name: "Mariana Teixeira",
-                quote:
-                  "O acompanhamento nos dias seguintes foi o que mais me deu tranquilidade. Recebi as orientações por escrito logo ao sair e, na revisão de quinze dias, cada detalhe da recuperação foi conferido com atenção.",
-              },
-              {
-                name: "Beatriz Moura",
-                quote:
-                  "Fui atendida exatamente no horário marcado, sem sala de espera cheia. O ambiente silencioso e a escuta atenta da equipe tornaram a consulta leve do início ao fim.",
-              },
-            ].map((item) => (
-              <article
-                key={item.name}
-                className="reveal flex flex-1 flex-col justify-between gap-8 rounded-[20px] border border-border bg-background p-7 sm:p-8"
-              >
-                <div className="flex flex-col gap-5">
-                  <Quote
-                    className="size-5 text-muted-foreground"
-                    strokeWidth={1.25}
-                    aria-hidden="true"
-                  />
-                  <blockquote className="type-body text-foreground">“{item.quote}”</blockquote>
-                </div>
-                <footer className="flex items-center justify-between gap-4 border-t border-border pt-5">
-                  <span className="type-title min-w-0 text-foreground">{item.name}</span>
-                  <span className="type-eyebrow shrink-0 text-muted-foreground">Paciente</span>
-                </footer>
-              </article>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Faq() {
   return (
     <section id="faq" className="py-16 md:py-24">
@@ -432,7 +367,7 @@ function Faq() {
 
 function FinalCta() {
   return (
-    <section className="pb-16 md:pb-24">
+    <section className="border-t border-border py-16 md:py-24">
       <div className={CONTAINER}>
         <div className="reveal relative isolate flex min-h-[380px] flex-col items-center justify-center gap-6 overflow-hidden rounded-[20px] px-6 py-16 text-center sm:min-h-[460px] sm:px-12">
           <ParallaxImage src="/media/banner-avaliacao.jpg" width={1920} height={1280} />
@@ -492,12 +427,20 @@ function Footer() {
             <div className="flex flex-col gap-5 md:col-span-4">
               <span className="type-eyebrow text-muted-foreground">Atendimento e Contato</span>
               <div className="flex flex-col gap-3">
+                <p className="type-small text-muted-foreground">
+                  {LOCATION.street}
+                  <br />
+                  {LOCATION.district} · {LOCATION.zip}
+                </p>
                 <p className="type-small text-muted-foreground">{CLINIC.hours}</p>
+                <a href={CLINIC.phoneHref} className={linkClass}>
+                  Telefone: {CLINIC.phone}
+                </a>
                 <a href={`mailto:${CLINIC.email}`} className={linkClass}>
                   {CLINIC.email}
                 </a>
                 <a href={`https://wa.me/${CLINIC.whatsappNumber}`} className={linkClass}>
-                  {CLINIC.phoneLabel}
+                  WhatsApp: {CLINIC.phone}
                 </a>
                 <span className="type-small text-muted-foreground">
                   Instagram {CLINIC.instagram}

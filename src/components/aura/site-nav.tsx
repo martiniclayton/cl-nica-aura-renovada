@@ -49,7 +49,7 @@ export function SiteNav() {
           menuOpen && "bg-background/95",
         )}
       >
-        <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-7 lg:grid-cols-[1fr_auto_1fr]">
+        <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-7 xl:grid-cols-[auto_minmax(0,1fr)_auto]">
           <a
             href="#inicio"
             className="truncate text-lg font-medium tracking-tight focus-visible:outline-hidden focus-visible:underline"
@@ -57,13 +57,13 @@ export function SiteNav() {
             {CLINIC.name}
           </a>
 
-          <nav aria-label="Navegação principal" className="hidden lg:block">
-            <ul className="flex items-center gap-8">
-              {HEADER_LINKS.map((link) => (
+          <nav aria-label="Navegação principal" className="hidden xl:block">
+            <ul className="flex items-center justify-center gap-6">
+              {HEADER_LINKS.filter((link) => link.inline).map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm font-normal opacity-80 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:underline"
+                    className="text-[0.8125rem] font-normal whitespace-nowrap opacity-80 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:underline"
                   >
                     {link.label}
                   </a>
@@ -86,7 +86,7 @@ export function SiteNav() {
               aria-controls="menu-mobile"
               aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
               onClick={() => setMenuOpen((value) => !value)}
-              className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 hover:bg-current/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current lg:hidden"
+              className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 hover:bg-current/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current"
             >
               {menuOpen ? (
                 <X className="size-5" strokeWidth={1.5} aria-hidden="true" />
@@ -101,9 +101,9 @@ export function SiteNav() {
           <nav
             id="menu-mobile"
             aria-label="Menu"
-            className="animate-in fade-in-0 slide-in-from-top-2 border-t border-border/70 px-5 pt-2 pb-5 duration-300 ease-calm sm:px-7 lg:hidden"
+            className="animate-in fade-in-0 slide-in-from-top-2 border-t border-border/70 px-5 pt-2 pb-5 duration-300 ease-calm sm:px-7"
           >
-            <ul className="flex flex-col">
+            <ul className="grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
               {HEADER_LINKS.map((link) => (
                 <li key={link.href} className="border-b border-border/70">
                   <a
@@ -117,7 +117,7 @@ export function SiteNav() {
               ))}
             </ul>
             <PillButton
-              className="mt-5 w-full"
+              className="mt-5 w-full sm:hidden"
               onClick={() => {
                 setMenuOpen(false);
                 openBooking();

@@ -4,6 +4,9 @@ export const CLINIC = {
   name: "Clínica Aura",
   whatsappNumber: "5511999990000",
   phoneLabel: "(11) 99999-0000 · WhatsApp",
+  // TROCAR: telefone de exemplo. Use o telefone real da clínica.
+  phone: "(11) 99999-0000",
+  phoneHref: "tel:+5511999990000",
   email: "contato@clinicaaura.com.br",
   instagram: "@clinicaaura",
   hours: "Segunda a sexta, 9h às 19h · Sábado, 9h às 13h",
@@ -138,19 +141,189 @@ export const FAQS = [
   },
 ] as const;
 
+// ---------------------------------------------------------------------------
+// TROCAR: nota e quantidade de avaliações são EXEMPLOS. Coloque a nota e o
+// total reais do perfil da clínica no Google, e o link do perfil em `url`.
+// ---------------------------------------------------------------------------
+export const GOOGLE_REVIEWS = {
+  rating: "5,0",
+  stars: 5,
+  count: 128,
+  url: "https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Aura+S%C3%A3o+Paulo",
+} as const;
+
+export const TESTIMONIALS = {
+  featured: {
+    name: "Camila Rezende",
+    treatment: "Bioestimuladores e toxina botulínica",
+    tag: "Avaliação e Protocolo Facial",
+    quote:
+      "Na minha primeira consulta, eu ainda tinha receio de ficar com o rosto marcado ou artificial. A Dra. Helena analisou minhas expressões em movimento, explicou o porquê de cada etapa do protocolo e até descartou procedimentos que eu achava que precisava. O processo todo durou cerca de quarenta minutos, com muita calma, e semanas depois o resultado apareceu de forma tão gradual que parecia apenas uma pele bem descansada.",
+  },
+  // TROCAR: o tratamento de cada paciente abaixo é um exemplo.
+  others: [
+    {
+      name: "Mariana Teixeira",
+      treatment: "Ultrassom Microfocado",
+      quote:
+        "O acompanhamento nos dias seguintes foi o que mais me deu tranquilidade. Recebi as orientações por escrito logo ao sair e, na revisão de quinze dias, cada detalhe da recuperação foi conferido com atenção.",
+    },
+    {
+      name: "Beatriz Moura",
+      treatment: "Harmonização Sutil",
+      quote:
+        "Fui atendida exatamente no horário marcado, sem sala de espera cheia. O ambiente silencioso e a escuta atenta da equipe tornaram a consulta leve do início ao fim.",
+    },
+  ],
+} as const;
+
+// Esteira "Resultados reais": cada foto leva o nome do procedimento.
+// TROCAR: fotos ilustrativas. Use fotos reais de resultados da clínica.
+export const RESULTS_GALLERY = [
+  {
+    src: "/media/galeria-1.jpg",
+    caption: "Harmonização Sutil",
+    alt: "Avaliação clínica facial individualizada em consultório",
+  },
+  {
+    src: "/media/galeria-2.jpg",
+    caption: "Bioestimuladores de Colágeno",
+    alt: "Preparo e hidratação da pele antes do protocolo",
+  },
+  {
+    src: "/media/galeria-3.jpg",
+    caption: "Ultrassom Microfocado",
+    alt: "Equipamento de ultrassom microfocado preparado para atendimento",
+  },
+  {
+    src: "/media/galeria-4.jpg",
+    caption: "Revitalização e Drenagem",
+    alt: "Sessão de drenagem facial e cuidado pós-procedimento",
+  },
+] as const;
+
+// ---------------------------------------------------------------------------
+// TROCAR: formação, especializações, anos de experiência e números são
+// EXEMPLOS para o modelo. Substitua pelos dados reais da médica responsável.
+// ---------------------------------------------------------------------------
+export const DOCTOR = {
+  name: "Dra. Helena Vasconcelos",
+  specialty: "Medicina Estética e Dermatologia",
+  registration: "CRM-SP 184.920 · RQE 92.410",
+  photo: "/media/dra-helena-consultorio.jpg",
+  bio: "Há mais de 13 anos dedicada à medicina estética, a Dra. Helena conduz pessoalmente cada avaliação e cada procedimento da clínica. Seu trabalho une olhar clínico, técnica atualizada e uma escuta sem pressa, para indicar apenas o que faz sentido para você.",
+  stats: [
+    { value: "13+", label: "anos de experiência" },
+    { value: "5.000+", label: "procedimentos realizados" },
+  ],
+  credentials: [
+    "Graduação em Medicina pela Universidade de São Paulo (USP)",
+    "Residência médica em Dermatologia",
+    "Pós-graduação em Medicina Estética",
+    "Pós-graduação em Cosmiatria e Laser",
+    "Especialização em bioestimuladores de colágeno e harmonização facial",
+    "Membro titular da Sociedade Brasileira de Dermatologia (SBD)",
+  ],
+} as const;
+
+// ---------------------------------------------------------------------------
+// TROCAR: fotos TEMPORÁRIAS de banco de imagens (Unsplash). Substitua pelas
+// fotos reais do espaço da clínica, mantendo os arquivos em public/media.
+// ---------------------------------------------------------------------------
+export const CLINIC_PHOTOS = [
+  {
+    src: "/media/espaco-recepcao.jpg",
+    caption: "Recepção",
+    alt: "Recepção ampla e clara, com poltronas e um jardim interno",
+  },
+  {
+    src: "/media/espaco-entrada.jpg",
+    caption: "Entrada",
+    alt: "Hall de entrada com poltronas e portas de vidro",
+  },
+  {
+    src: "/media/espaco-avaliacao.jpg",
+    caption: "Sala de avaliação",
+    alt: "Consultório com mesa de atendimento e poltronas",
+  },
+  {
+    src: "/media/espaco-atendimento.jpg",
+    caption: "Sala de atendimento",
+    alt: "Sala reservada com maca e poltronas",
+  },
+  {
+    src: "/media/espaco-facial.jpg",
+    caption: "Sala de estética facial",
+    alt: "Sala com maca e equipamentos para tratamentos faciais",
+  },
+  {
+    src: "/media/espaco-corporal.jpg",
+    caption: "Sala de estética corporal",
+    alt: "Sala com maca para tratamentos corporais",
+  },
+  {
+    src: "/media/espaco-lounge.jpg",
+    caption: "Sala de espera",
+    alt: "Ambiente de espera com poltrona e bancada",
+  },
+  {
+    src: "/media/espaco-coffee.jpg",
+    caption: "Coffee",
+    alt: "Cantinho do café com máquina e xícaras",
+  },
+] as const;
+
+// ---------------------------------------------------------------------------
+// TROCAR: endereço de EXEMPLO em São Paulo. Coloque o endereço real da
+// clínica; o mapa e os botões do Google Maps usam `mapsQuery`.
+// ---------------------------------------------------------------------------
+export const LOCATION = {
+  street: "Alameda Lorena, 1304 — Conjunto 82",
+  district: "Jardim Paulista, São Paulo — SP",
+  zip: "CEP 01424-001",
+  mapsQuery: "Alameda Lorena, 1304 - Jardim Paulista, São Paulo - SP, 01424-001",
+  hours: [
+    { days: "Segunda a sexta", time: "9h às 19h" },
+    { days: "Sábado", time: "9h às 13h" },
+    { days: "Domingo e feriados", time: "Fechado" },
+  ],
+} as const;
+
+export function mapsEmbedUrl() {
+  return `https://www.google.com/maps?q=${encodeURIComponent(LOCATION.mapsQuery)}&z=16&output=embed`;
+}
+export function mapsDirectionsUrl() {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(LOCATION.mapsQuery)}`;
+}
+export function mapsPlaceUrl() {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(LOCATION.mapsQuery)}`;
+}
+
+// Rodapé
 export const NAV_LINKS = [
   { label: "Início", href: "#inicio" },
   { label: "Especialidades", href: "#procedimentos" },
+  { label: "Resultados reais", href: "#resultados-reais" },
+  { label: "Quem cuida de você", href: "#quem-cuida" },
+  { label: "Conheça a clínica", href: "#conheca" },
   { label: "Como Funciona", href: "#clinica" },
   { label: "Sobre a Clínica", href: "#sobre-clinica" },
   { label: "Depoimentos", href: "#depoimentos" },
   { label: "Dúvidas Frequentes", href: "#faq" },
+  { label: "Localização", href: "#localizacao" },
 ] as const;
 
+// Menu do topo, na ordem da página. `inline` = aparece na barra em telas
+// largas; todos aparecem no menu aberto pelo botão.
 export const HEADER_LINKS = [
-  { label: "Resultados", href: "#resultados" },
-  { label: "Especialidades", href: "#procedimentos" },
-  { label: "Como Funciona", href: "#clinica" },
-  { label: "Sobre a Clínica", href: "#sobre-clinica" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Antes e depois", href: "#resultados", inline: true },
+  { label: "Especialidades", href: "#procedimentos", inline: true },
+  { label: "Resultados reais", href: "#resultados-reais", inline: true },
+  { label: "Quem cuida de você", href: "#quem-cuida", inline: true },
+  { label: "Conheça a clínica", href: "#conheca", inline: true },
+  { label: "Como Funciona", href: "#clinica", inline: false },
+  { label: "Sobre a Clínica", href: "#sobre-clinica", inline: false },
+  { label: "Depoimentos", href: "#depoimentos", inline: false },
+  { label: "FAQ", href: "#faq", inline: true },
+  { label: "Localização", href: "#localizacao", inline: true },
 ] as const;
