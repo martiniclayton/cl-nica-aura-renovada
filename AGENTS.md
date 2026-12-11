@@ -39,3 +39,6 @@ use the editor.
 - Banner backgrounds use `ParallaxImage` (`parallax-image.tsx`) under a `bg-scrim-*` overlay; bright photos take `bg-scrim-strong`. Why: white text must stay readable and the motion must respect reduced-motion.
 - Looping strips use `Marquee` (`marquee.tsx`): CSS loop with a pause button, off under reduced motion. Why: moving content must be stoppable.
 - Header links live in `HEADER_LINKS` (`content.ts`), rendered by `SiteNav`, which turns frosted once the page scrolls. Why: one nav source.
+- `Marquee` takes `draggable` for strips visitors can drag (script-driven loop that pauses while dragging); plain strips stay CSS-only. Why: drag needs a controllable offset.
+- Example data the owner must replace (reviews, doctor, clinic photos, address) lives in `content.ts` under a `TROCAR:` comment. Why: one searchable marker for placeholders.
+- The top bar shows only `HEADER_LINKS` with `inline: true` (from `xl`); the menu button lists all of them at every width. Why: ten links do not fit in one row.
