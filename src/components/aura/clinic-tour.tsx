@@ -1,10 +1,12 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
-import { CLINIC_PHOTOS } from "./content";
+import { useBooking } from "./booking";
+import { CLINIC_PHOTOS, DIFFERENTIALS } from "./content";
+import { PillButton, pillButtonVariants } from "./pill-button";
 import { CONTAINER, SectionHeading } from "./section-heading";
 
 const TOTAL = CLINIC_PHOTOS.length;
@@ -17,8 +19,10 @@ const ARROW =
  * "Conheça a clínica": horizontal carousel (3 photos per view on desktop) with
  * side arrows, thumbnails and a lightbox. It never advances on its own.
  * Photos come from CLINIC_PHOTOS in content.ts (temporary stock photos).
+ * Below the photos sits the institutional block (statement + differentials).
  */
 export function ClinicTour() {
+  const { openBooking } = useBooking();
   const scrollerRef = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
   const [atEnd, setAtEnd] = useState(false);
@@ -146,6 +150,42 @@ export function ClinicTour() {
             </li>
           ))}
         </ul>
+
+        <div
+          id="sobre-clinica"
+          className="reveal mt-14 grid gap-10 border-t border-border pt-12 md:mt-20 md:pt-16 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:gap-16"
+        >
+          <div className="flex flex-col gap-5">
+            <h3 className="type-headline text-foreground">
+              Cuidado com técnica, escuta e sem pressa
+            </h3>
+            <p className="type-body text-muted-foreground">
+              Cada atendimento começa ouvindo você com atenção, respeitando seus traços, sua
+              anatomia e seus objetivos pessoais. Unimos rigor técnico e transparência para indicar
+              apenas o que faz sentido, priorizando resultados naturais e seguros.
+            </p>
+            <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+              <PillButton onClick={() => openBooking()}>Agendar avaliação</PillButton>
+              <a href="#procedimentos" className={pillButtonVariants({ variant: "outline" })}>
+                Conhecer tratamentos
+              </a>
+            </div>
+          </div>
+
+          <ul aria-label="Diferenciais da clínica" className="flex flex-col">
+            {DIFFERENTIALS.map((item) => (
+              <li
+                key={item}
+                className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4 border-t border-border py-5 last:border-b"
+              >
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                  <Check className="size-3" strokeWidth={2} aria-hidden="true" />
+                </span>
+                <span className="type-small text-foreground">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <Dialog.Root open={lightbox !== null} onOpenChange={(open) => !open && setLightbox(null)}>

@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check } from "lucide-react";
 
 import { BeforeAfter } from "@/components/aura/before-after";
 import { ClinicTour } from "@/components/aura/clinic-tour";
@@ -13,7 +12,6 @@ import { Testimonials } from "@/components/aura/testimonials";
 import { BookingProvider, useBooking } from "@/components/aura/booking";
 import {
   CLINIC,
-  DIFFERENTIALS,
   FAQS,
   LOCATION,
   NAV_LINKS,
@@ -22,7 +20,7 @@ import {
   STEPS,
   type TreatmentCategory,
 } from "@/components/aura/content";
-import { PillButton, pillButtonVariants } from "@/components/aura/pill-button";
+import { PillButton } from "@/components/aura/pill-button";
 import { CONTAINER, SectionHeading } from "@/components/aura/section-heading";
 import { Specialties } from "@/components/aura/specialties";
 import {
@@ -69,7 +67,6 @@ function Index() {
         <ClinicTour />
         <HowItWorks />
         <QuoteBanner />
-        <About />
         <Testimonials />
         <Faq />
         <Location />
@@ -270,63 +267,6 @@ function QuoteBanner() {
             você.
           </blockquote>
         </figure>
-      </div>
-    </section>
-  );
-}
-
-function About() {
-  return (
-    <section id="sobre-clinica" className="pb-16 md:pb-24">
-      <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-12 lg:gap-16`}>
-        <div className="reveal flex flex-col gap-5 lg:col-span-5">
-          <div className="aspect-[4/5] overflow-hidden rounded-[20px] bg-muted">
-            <img
-              src="/media/dra-helena-vasconcelos.jpg"
-              alt="Dra. Helena Vasconcelos, médica responsável pela Clínica Aura"
-              loading="lazy"
-              width={1104}
-              height={1472}
-              className="size-full object-cover object-top"
-            />
-          </div>
-          <div className="flex flex-col gap-1.5 border-t border-border pt-5">
-            <span className="type-title text-foreground">Dra. Helena Vasconcelos</span>
-            <span className="text-[0.8125rem] leading-relaxed font-normal text-muted-foreground">
-              CRM-SP 184.920 · RQE 92.410 · Medicina Estética e Dermatologia
-            </span>
-          </div>
-        </div>
-
-        <div className="reveal flex flex-col gap-8 lg:col-span-7">
-          <SectionHeading eyebrow="Sobre a Clínica" title="Cuidado com técnica, escuta e sem pressa.">
-            Cada atendimento começa ouvindo você com atenção, respeitando seus traços, sua anatomia
-            e seus objetivos pessoais. Sob a condução da Dra. Helena Vasconcelos, unimos rigor
-            técnico e transparência para indicar apenas o que faz sentido, priorizando resultados
-            naturais e seguros.
-          </SectionHeading>
-
-          <ul aria-label="Diferenciais da clínica" className="flex max-w-xl flex-col">
-            {DIFFERENTIALS.map((item) => (
-              <li
-                key={item}
-                className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4 border-t border-border py-4 last:border-b"
-              >
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                  <Check className="size-3" strokeWidth={2} aria-hidden="true" />
-                </span>
-                <span className="type-small text-foreground">{item}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <BookButton />
-            <a href="#procedimentos" className={pillButtonVariants({ variant: "outline" })}>
-              Conhecer tratamentos
-            </a>
-          </div>
-        </div>
       </div>
     </section>
   );
