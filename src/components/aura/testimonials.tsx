@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 
 import { GOOGLE_REVIEWS, TESTIMONIALS } from "./content";
 import { pillButtonVariants } from "./pill-button";
+import { revealDelay } from "./reveal";
 import { CONTAINER, SectionHeading } from "./section-heading";
 
 function GoogleMark({ className }: { className?: string }) {
@@ -105,7 +106,9 @@ export function Testimonials() {
             <div className="flex flex-col gap-7">
               <div className="flex items-center justify-between gap-4">
                 <Stars />
-                <span className="type-eyebrow text-right text-muted-foreground">{featured.tag}</span>
+                <span className="type-eyebrow text-right text-muted-foreground">
+                  {featured.tag}
+                </span>
               </div>
               <blockquote className="text-[clamp(1.0625rem,0.95rem+0.5vw,1.3125rem)] leading-[1.6] font-light text-pretty">
                 “{featured.quote}”
@@ -115,10 +118,11 @@ export function Testimonials() {
           </article>
 
           <div className="flex flex-col gap-4 lg:col-span-5 lg:gap-5">
-            {others.map((item) => (
+            {others.map((item, index) => (
               <article
                 key={item.name}
                 className="reveal flex flex-1 flex-col justify-between gap-8 rounded-[20px] border border-border bg-background p-7 sm:p-8"
+                style={revealDelay((index + 1) * 120)}
               >
                 <div className="flex flex-col gap-5">
                   <Stars />

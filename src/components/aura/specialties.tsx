@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { useBooking } from "./booking";
 import { CATEGORY_LABEL, TREATMENTS, type TreatmentCategory } from "./content";
 import { PillButton } from "./pill-button";
+import { revealDelay } from "./reveal";
 import { CONTAINER, SectionHeading } from "./section-heading";
 
 const routeApi = getRouteApi("/");
@@ -72,43 +73,45 @@ export function Specialties() {
           className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-3 lg:gap-5"
         >
           {visible.map((item, index) => (
-            <li
-              key={item.title}
-              className="animate-in fade-in-0 slide-in-from-bottom-3 fill-mode-both duration-500 ease-calm"
-              style={{ animationDelay: `${index * 60}ms` }}
-            >
-              <article className="group relative isolate flex aspect-[4/5] min-h-[440px] w-full flex-col justify-end overflow-hidden rounded-[20px] bg-muted">
-                <img
-                  src={item.image}
-                  alt={item.imageAlt}
-                  width={1200}
-                  height={900}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-calm group-hover:scale-[1.04]"
-                />
-                <div aria-hidden="true" className="bg-scrim-card absolute inset-0 -z-10" />
-                <span className="type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full bg-card px-3 text-foreground shadow-sm">
-                  {CATEGORY_LABEL[item.category]}
-                </span>
-                <div className="flex flex-col gap-2 p-6 text-primary-foreground sm:p-7">
-                  <h3 className="type-title">{item.title}</h3>
-                  <p className="type-small text-primary-foreground/85">{item.description}</p>
-                  <PillButton
-                    variant="light"
-                    onClick={() => openBooking(item.title)}
-                    aria-label={`Agendar avaliação para ${item.title}`}
-                    className="mt-4 h-11 self-start px-6"
-                  >
-                    Agendar avaliação
-                    <ArrowRight
-                      className="size-4 transition-transform duration-300 ease-calm group-hover:translate-x-1"
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                  </PillButton>
-                </div>
-              </article>
+            <li key={item.title} className="reveal" style={revealDelay((index % 3) * 80)}>
+              {/* Scroll reveal on the <li>; this wrapper replays when the filter changes */}
+              <div
+                className="animate-in fade-in-0 slide-in-from-bottom-3 fill-mode-both duration-700 ease-calm"
+                style={{ animationDelay: `${index * 60}ms` }}
+              >
+                <article className="group relative isolate flex aspect-[4/5] min-h-[440px] w-full flex-col justify-end overflow-hidden rounded-[20px] bg-muted">
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-1000 ease-calm group-hover:scale-[1.04]"
+                  />
+                  <div aria-hidden="true" className="bg-scrim-card absolute inset-0 -z-10" />
+                  <span className="type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full bg-card px-3 text-foreground shadow-sm">
+                    {CATEGORY_LABEL[item.category]}
+                  </span>
+                  <div className="flex flex-col gap-2 p-6 text-primary-foreground sm:p-7">
+                    <h3 className="type-title">{item.title}</h3>
+                    <p className="type-small text-primary-foreground/85">{item.description}</p>
+                    <PillButton
+                      variant="light"
+                      onClick={() => openBooking(item.title)}
+                      aria-label={`Agendar avaliação para ${item.title}`}
+                      className="mt-4 h-11 self-start px-6"
+                    >
+                      Agendar avaliação
+                      <ArrowRight
+                        className="size-4 transition-transform duration-300 ease-calm group-hover:translate-x-1"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                    </PillButton>
+                  </div>
+                </article>
+              </div>
             </li>
           ))}
         </ul>

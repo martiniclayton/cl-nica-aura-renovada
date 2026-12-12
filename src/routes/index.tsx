@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import type { CSSProperties } from "react";
 
 import { BeforeAfter } from "@/components/aura/before-after";
 import { ClinicTour } from "@/components/aura/clinic-tour";
@@ -7,6 +8,7 @@ import { HeroVideo } from "@/components/aura/hero-video";
 import { Location } from "@/components/aura/location";
 import { Marquee } from "@/components/aura/marquee";
 import { ParallaxImage } from "@/components/aura/parallax-image";
+import { revealDelay, useScrollReveal } from "@/components/aura/reveal";
 import { SiteNav } from "@/components/aura/site-nav";
 import { Testimonials } from "@/components/aura/testimonials";
 import { BookingProvider, useBooking } from "@/components/aura/booking";
@@ -54,6 +56,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  useScrollReveal();
+
   return (
     <BookingProvider>
       <SiteNav />
@@ -80,13 +84,20 @@ function Index() {
 function BookButton({
   variant,
   className,
+  style,
 }: {
   variant?: "primary" | "light";
   className?: string;
+  style?: CSSProperties;
 }) {
   const { openBooking } = useBooking();
   return (
-    <PillButton variant={variant ?? "primary"} className={className} onClick={() => openBooking()}>
+    <PillButton
+      variant={variant ?? "primary"}
+      className={className}
+      {...(style ? { style } : {})}
+      onClick={() => openBooking()}
+    >
       Agendar avaliação
     </PillButton>
   );
@@ -100,21 +111,21 @@ function Hero() {
           src="/media/clinica-aura-hero.mp4"
           poster="/media/clinica-aura-hero-poster.jpg"
           label="Paciente recebendo procedimento facial em clínica de estética."
-          className="object-[64%_42%]"
+          className="hero-zoom object-[64%_42%]"
         />
         <div aria-hidden="true" className="bg-scrim-hero absolute inset-0 -z-10" />
 
         <div className="flex max-w-3xl flex-col items-center gap-7 px-6 pt-16 text-center sm:gap-8 sm:px-9">
-          <span className="type-eyebrow animate-in fade-in-0 fill-mode-both text-primary-foreground/85 duration-700">
+          <span
+            className="type-eyebrow hero-rise text-primary-foreground/85"
+            style={revealDelay(150)}
+          >
             {CLINIC.name}
           </span>
-          <h1 className="type-display animate-in fade-in-0 slide-in-from-bottom-4 fill-mode-both text-primary-foreground duration-700 ease-calm">
+          <h1 className="type-display hero-rise text-primary-foreground" style={revealDelay(300)}>
             Naturalidade, cuidado e precisão em cada detalhe
           </h1>
-          <BookButton
-            variant="light"
-            className="animate-in fade-in-0 slide-in-from-bottom-4 fill-mode-both delay-150 duration-700"
-          />
+          <BookButton variant="light" className="hero-rise" style={revealDelay(450)} />
         </div>
       </div>
     </section>
@@ -161,7 +172,7 @@ function Results() {
           e objetivos. Arraste a alça central para comparar o antes e o depois.
         </SectionHeading>
 
-        <div className="reveal flex flex-col gap-4 lg:col-span-7">
+        <div className="reveal flex flex-col gap-4 lg:col-span-7" style={revealDelay(120)}>
           <BeforeAfter
             beforeSrc="/media/resultado-antes.jpg"
             afterSrc="/media/resultado-depois.jpg"
@@ -182,39 +193,46 @@ function Gallery() {
   return (
     <section id="resultados-reais" aria-label="Resultados reais" className="pb-16 md:pb-24">
       <div className={CONTAINER}>
-        <SectionHeading eyebrow="Galeria" title="Resultados reais" className="reveal mb-10 md:mb-14">
+        <SectionHeading
+          eyebrow="Galeria"
+          title="Resultados reais"
+          className="reveal mb-10 md:mb-14"
+        >
           Registros de procedimentos realizados na clínica, sempre com naturalidade e respeito aos
           traços de cada paciente. Arraste para o lado para ver mais.
         </SectionHeading>
       </div>
-      <Marquee
-        label="galeria de fotos"
-        durationSeconds={60}
-        draggable
-        buttonClassName="top-3 right-3 sm:top-5 sm:right-5"
-      >
-        {(isCopy) =>
-          [...RESULTS_GALLERY, ...RESULTS_GALLERY].map((photo, index) => (
-            <figure
-              key={`${photo.src}-${index}`}
-              className="relative aspect-[3/4] w-[62vw] shrink-0 overflow-hidden bg-muted sm:w-[36vw] lg:w-[24vw]"
-            >
-              <img
-                src={photo.src}
-                alt={isCopy || index >= RESULTS_GALLERY.length ? "" : photo.alt}
-                loading="lazy"
-                width={1104}
-                height={1472}
-                draggable={false}
-                className="pointer-events-none size-full object-cover"
-              />
-              <figcaption className="absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full bg-card/90 px-4 text-[0.8125rem] font-medium text-foreground shadow-sm backdrop-blur-md sm:bottom-5 sm:left-5">
-                {photo.caption}
-              </figcaption>
-            </figure>
-          ))
-        }
-      </Marquee>
+      <div className="reveal-group">
+        <Marquee
+          label="galeria de fotos"
+          durationSeconds={60}
+          draggable
+          buttonClassName="top-3 right-3 sm:top-5 sm:right-5"
+        >
+          {(isCopy) =>
+            [...RESULTS_GALLERY, ...RESULTS_GALLERY].map((photo, index) => (
+              <figure
+                key={`${photo.src}-${index}`}
+                className="reveal-mask relative aspect-[3/4] w-[62vw] shrink-0 overflow-hidden bg-muted sm:w-[36vw] lg:w-[24vw]"
+                style={revealDelay(Math.min(index, 4) * 90)}
+              >
+                <img
+                  src={photo.src}
+                  alt={isCopy || index >= RESULTS_GALLERY.length ? "" : photo.alt}
+                  loading="lazy"
+                  width={1104}
+                  height={1472}
+                  draggable={false}
+                  className="pointer-events-none size-full object-cover"
+                />
+                <figcaption className="absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full bg-card/90 px-4 text-[0.8125rem] font-medium text-foreground shadow-sm backdrop-blur-md sm:bottom-5 sm:left-5">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))
+          }
+        </Marquee>
+      </div>
     </section>
   );
 }
@@ -237,6 +255,7 @@ function HowItWorks() {
             <li
               key={step.title}
               className="reveal flex flex-col gap-3 border-t border-border py-7 md:py-8"
+              style={revealDelay(index * 140)}
             >
               <span className="type-eyebrow text-muted-foreground">
                 {String(index + 1).padStart(2, "0")}
@@ -287,7 +306,8 @@ function Faq() {
           type="single"
           collapsible
           defaultValue={FAQS[0].question}
-          className="border-t border-border lg:col-span-7"
+          className="reveal border-t border-border lg:col-span-7"
+          style={revealDelay(120)}
         >
           {FAQS.map((item) => (
             <AccordionItem key={item.question} value={item.question} className="border-border">
@@ -390,7 +410,9 @@ function Footer() {
           </div>
 
           <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-sm font-medium tracking-tight text-foreground">{CLINIC.name}</span>
+            <span className="text-sm font-medium tracking-tight text-foreground">
+              {CLINIC.name}
+            </span>
             <span className="text-xs font-normal text-muted-foreground">
               © 2026 Clínica Aura. Todos os direitos reservados.
             </span>

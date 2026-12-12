@@ -43,3 +43,4 @@ use the editor.
 - Example data the owner must replace (reviews, doctor, clinic photos, address) lives in `content.ts` under a `TROCAR:` comment. Why: one searchable marker for placeholders.
 - The top bar shows only `HEADER_LINKS` with `inline: true` (from `xl`); the menu button lists all of them at every width. Why: ten links do not fit in one row.
 - The institutional block (statement + `DIFFERENTIALS`) lives inside `ClinicTour`, below the photos, and keeps the `#sobre-clinica` anchor; there is no separate About section. Why: avoids repeating the doctor profile.
+- Scroll reveal is class-based: `.reveal` (fade up), `.reveal-mask` (mask), `.reveal-group` (children reveal together), staggered with `revealDelay(ms)`; `useScrollReveal()` in the page drives it once per element, CSS in `src/styles.css`. Why: one motion system, content stays visible without script or with reduced motion.

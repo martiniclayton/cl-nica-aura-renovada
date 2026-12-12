@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { useBooking } from "./booking";
 import { DOCTOR } from "./content";
 import { PillButton } from "./pill-button";
+import { CountUp, revealDelay } from "./reveal";
 import { CONTAINER } from "./section-heading";
 
 /** "Quem cuida de você": the doctor's photo, credentials and headline numbers. */
@@ -25,7 +26,7 @@ export function Doctor() {
           </div>
         </div>
 
-        <div className="reveal flex flex-col gap-8 lg:col-span-7">
+        <div className="reveal flex flex-col gap-8 lg:col-span-7" style={revealDelay(120)}>
           <div className="flex max-w-xl flex-col gap-4">
             <span className="type-eyebrow text-muted-foreground">Quem cuida de você</span>
             <h2 className="type-headline text-foreground">{DOCTOR.name}</h2>
@@ -41,7 +42,7 @@ export function Doctor() {
               <div key={stat.label} className="flex flex-col-reverse gap-1.5">
                 <dt className="type-small text-muted-foreground">{stat.label}</dt>
                 <dd className="text-[clamp(2rem,1.6rem+1.6vw,3rem)] leading-none font-light tracking-tight text-foreground">
-                  {stat.value}
+                  <CountUp value={stat.value} />
                 </dd>
               </div>
             ))}

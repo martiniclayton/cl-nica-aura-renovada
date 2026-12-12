@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { useBooking } from "./booking";
 import { CLINIC_PHOTOS, DIFFERENTIALS } from "./content";
 import { PillButton, pillButtonVariants } from "./pill-button";
+import { revealDelay } from "./reveal";
 import { CONTAINER, SectionHeading } from "./section-heading";
 
 const TOTAL = CLINIC_PHOTOS.length;
@@ -66,7 +67,7 @@ export function ClinicTour() {
           ao pós-atendimento.
         </SectionHeading>
 
-        <div className="relative mt-10 md:mt-14">
+        <div className="reveal-group relative mt-10 md:mt-14">
           <ul
             ref={scrollerRef}
             onScroll={sync}
@@ -76,7 +77,8 @@ export function ClinicTour() {
             {CLINIC_PHOTOS.map((photo, index) => (
               <li
                 key={photo.src}
-                className="shrink-0 basis-[84%] snap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"
+                className="reveal-mask shrink-0 basis-[84%] snap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"
+                style={revealDelay(Math.min(index, 3) * 90)}
               >
                 <button
                   type="button"
@@ -122,7 +124,7 @@ export function ClinicTour() {
 
         <ul
           aria-label="Miniaturas"
-          className="mt-4 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none] sm:gap-3 lg:justify-center"
+          className="reveal mt-4 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none] sm:gap-3 lg:justify-center"
         >
           {CLINIC_PHOTOS.map((photo, index) => (
             <li key={photo.src} className="shrink-0">
@@ -200,7 +202,10 @@ export function ClinicTour() {
             className="fixed inset-0 z-50 flex flex-col text-primary-foreground outline-hidden data-[state=open]:animate-in data-[state=open]:fade-in-0"
           >
             <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
-              <span data-testid="lightbox-counter" className="text-sm font-medium tracking-[0.08em]">
+              <span
+                data-testid="lightbox-counter"
+                className="text-sm font-medium tracking-[0.08em]"
+              >
                 {pad((lightbox ?? 0) + 1)} / {pad(TOTAL)}
               </span>
               <Dialog.Close

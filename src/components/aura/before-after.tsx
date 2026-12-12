@@ -1,5 +1,5 @@
 import { ChevronsLeftRight } from "lucide-react";
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 
 const clamp = (value: number) => Math.min(100, Math.max(0, value));
 
@@ -17,6 +17,36 @@ export function BeforeAfter({
   const [position, setPosition] = useState(50);
   const [dragging, setDragging] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
+  const touchedRef = useRef(false);
+
+  // Hint that the handle is draggable: one soft sway the first time the
+  // comparison is on screen, dropped as soon as the visitor uses it.
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        const start = performance.now() + 700;
+        const tick = (now: number) => {
+          if (touchedRef.current) return;
+          const t = Math.min(1, Math.max(0, (now - start) / 1600));
+          setPosition(50 + 5 * Math.sin(t * Math.PI * 2) * (1 - t));
+          if (t < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(frame);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
   const moveTo = (clientX: number) => {
     const rect = frameRef.current?.getBoundingClientRect();
@@ -25,6 +55,7 @@ export function BeforeAfter({
   };
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    touchedRef.current = true;
     event.currentTarget.setPointerCapture(event.pointerId);
     setDragging(true);
     moveTo(event.clientX);
@@ -35,6 +66,7 @@ export function BeforeAfter({
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    touchedRef.current = true;
     const step = event.shiftKey ? 10 : 4;
     if (event.key === "ArrowLeft") setPosition((p) => clamp(p - step));
     else if (event.key === "ArrowRight") setPosition((p) => clamp(p + step));
@@ -63,10 +95,7 @@ export function BeforeAfter({
         height={1440}
         className="absolute inset-0 size-full object-cover object-[50%_30%]"
       />
-      <div
-        className="absolute inset-0"
-        style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
-      >
+      <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
         <img
           src={beforeSrc}
           alt={beforeAlt}
