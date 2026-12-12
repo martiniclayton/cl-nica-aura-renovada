@@ -38,7 +38,7 @@ export function Specialties() {
   return (
     <section id="procedimentos" className="py-16 md:py-24">
       <div className={CONTAINER}>
-        <div className="reveal flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div className="reveal flex min-w-0 flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading eyebrow="Especialidades" title="Tratamentos para rosto e corpo">
             Cada protocolo é definido após avaliação clínica individualizada, combinando técnicas
             seguras e evidência científica para resultados naturais.
@@ -70,16 +70,20 @@ export function Specialties() {
 
         <ul
           key={active}
-          className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-3 lg:gap-5"
+          className="mt-10 grid min-w-0 gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-3 lg:gap-5"
         >
           {visible.map((item, index) => (
-            <li key={item.title} className="reveal" style={revealDelay((index % 3) * 80)}>
+            <li
+              key={item.title}
+              className="reveal w-full min-w-0 max-w-full"
+              style={revealDelay((index % 3) * 80)}
+            >
               {/* Scroll reveal on the <li>; this wrapper replays when the filter changes */}
               <div
-                className="animate-in fade-in-0 slide-in-from-bottom-3 fill-mode-both duration-700 ease-calm"
+                className="animate-in fade-in-0 slide-in-from-bottom-3 min-w-0 w-full max-w-full fill-mode-both duration-700 ease-calm"
                 style={{ animationDelay: `${index * 60}ms` }}
               >
-                <article className="group relative isolate flex aspect-[4/5] min-h-[440px] w-full flex-col justify-end overflow-hidden rounded-[20px] bg-muted">
+                <article className="group relative isolate flex aspect-[4/5] min-h-[440px] w-full min-w-0 max-w-full flex-col justify-end overflow-hidden rounded-[20px] bg-muted">
                   <img
                     src={item.image}
                     alt={item.imageAlt}
@@ -87,15 +91,17 @@ export function Specialties() {
                     height={900}
                     loading="lazy"
                     decoding="async"
-                    className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-1000 ease-calm group-hover:scale-[1.04]"
+                    className="absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-1000 ease-calm group-hover:scale-[1.04]"
                   />
                   <div aria-hidden="true" className="bg-scrim-card absolute inset-0 -z-10" />
                   <span className="type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full bg-card px-3 text-foreground shadow-sm">
                     {CATEGORY_LABEL[item.category]}
                   </span>
-                  <div className="flex flex-col gap-2 p-6 text-primary-foreground sm:p-7">
-                    <h3 className="type-title">{item.title}</h3>
-                    <p className="type-small text-primary-foreground/85">{item.description}</p>
+                  <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
+                    <h3 className="type-title min-w-0 break-words">{item.title}</h3>
+                    <p className="type-small min-w-0 break-words text-primary-foreground/85">
+                      {item.description}
+                    </p>
                     <PillButton
                       variant="light"
                       onClick={() => openBooking(item.title)}

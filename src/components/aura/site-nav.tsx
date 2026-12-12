@@ -36,13 +36,13 @@ export function SiteNav() {
     <header
       data-solid={solid}
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-[padding] duration-300 ease-calm",
-        solid ? "px-3 pt-3 sm:px-5" : "px-3 pt-3 sm:px-5 sm:pt-5",
+        "fixed z-40 transition-[top,left,right] duration-300 ease-calm",
+        scrolled ? "inset-x-0 top-0" : "inset-x-3 top-3 sm:inset-x-5 sm:top-5",
       )}
     >
       <div
         className={cn(
-          "mx-auto w-full max-w-[1400px] rounded-[20px] border transition-[background-color,border-color,box-shadow,color] duration-300 ease-calm",
+          "mx-auto w-full max-w-[1400px] rounded-b-2xl border transition-[background-color,border-color,box-shadow,color] duration-300 ease-calm",
           solid
             ? "border-border/70 bg-background/75 text-foreground shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)] backdrop-blur-md"
             : "border-transparent bg-transparent text-primary-foreground",
@@ -52,9 +52,16 @@ export function SiteNav() {
         <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-7 xl:grid-cols-[auto_minmax(0,1fr)_auto]">
           <a
             href="#inicio"
-            className="truncate text-lg font-medium tracking-tight focus-visible:outline-hidden focus-visible:underline"
+            className="flex w-fit items-center focus-visible:outline-hidden focus-visible:underline"
           >
-            {CLINIC.name}
+            <img
+              src="/media/aura-logo.svg"
+              alt={CLINIC.name}
+              className={cn(
+                "h-8 w-auto max-w-[140px] transition-[filter] duration-300",
+                !solid && "brightness-0 invert",
+              )}
+            />
           </a>
 
           <nav aria-label="Navegação principal" className="hidden xl:block">

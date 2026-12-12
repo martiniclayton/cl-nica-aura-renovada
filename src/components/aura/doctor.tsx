@@ -12,7 +12,7 @@ export function Doctor() {
 
   return (
     <section id="quem-cuida" className="border-y border-border bg-card py-16 md:py-24">
-      <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-12 lg:gap-16`}>
+      <div className={`${CONTAINER} grid min-w-0 items-center gap-10 lg:grid-cols-12 lg:gap-16`}>
         <div className="reveal lg:col-span-5">
           <div className="aspect-[4/5] overflow-hidden rounded-[20px] bg-muted">
             <img
@@ -37,11 +37,13 @@ export function Doctor() {
             <p className="type-body text-muted-foreground">{DOCTOR.bio}</p>
           </div>
 
-          <dl className="grid max-w-xl grid-cols-2 gap-6 border-y border-border py-6">
+          <dl className="grid max-w-xl min-w-0 grid-cols-2 items-start gap-6 border-y border-border py-6">
             {DOCTOR.stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse gap-1.5">
-                <dt className="type-small text-muted-foreground">{stat.label}</dt>
-                <dd className="text-[clamp(2rem,1.6rem+1.6vw,3rem)] leading-none font-light tracking-tight text-foreground">
+              <div key={stat.label} className="flex min-w-0 flex-col items-start gap-1.5">
+                <dt className="type-small min-w-0 break-words text-muted-foreground">
+                  {stat.label}
+                </dt>
+                <dd className="order-first min-w-0 break-words text-[clamp(2rem,1.6rem+1.6vw,3rem)] leading-none font-light tracking-tight text-foreground">
                   <CountUp value={stat.value} />
                 </dd>
               </div>
