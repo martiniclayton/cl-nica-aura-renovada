@@ -36,7 +36,7 @@ export function Specialties() {
   };
 
   return (
-    <section id="procedimentos" className="py-16 md:py-24">
+    <section id="procedimentos" className="scroll-mt-24 py-16 md:py-24">
       <div className={CONTAINER}>
         <div className="reveal flex min-w-0 flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading eyebrow="Especialidades" title="Tratamentos para rosto e corpo">
@@ -103,7 +103,7 @@ export function Specialties() {
                       {item.description}
                     </p>
                     <PillButton
-                      variant="light"
+                      variant="glass"
                       onClick={() => openBooking(item.title)}
                       aria-label={`Agendar avaliação para ${item.title}`}
                       className="mt-4 h-11 self-start px-6"

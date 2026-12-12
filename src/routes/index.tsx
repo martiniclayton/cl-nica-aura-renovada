@@ -12,10 +12,9 @@ import { revealDelay, useScrollReveal } from "@/components/aura/reveal";
 import { SiteNav } from "@/components/aura/site-nav";
 import { Testimonials } from "@/components/aura/testimonials";
 import { BookingProvider, useBooking } from "@/components/aura/booking";
+import { CLINIC, LOCATION } from "@/config/clinica";
 import {
-  CLINIC,
   FAQS,
-  LOCATION,
   NAV_LINKS,
   PROCEDURES_STRIP,
   RESULTS_GALLERY,
@@ -32,8 +31,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const DESCRIPTION =
-  "Medicina estética com avaliação individualizada, protocolos faciais e corporais e acompanhamento próximo. Agende sua avaliação na Clínica Aura.";
+const DESCRIPTION = `Medicina estética com avaliação individualizada, protocolos faciais e corporais e acompanhamento próximo. Agende sua avaliação na ${CLINIC.name}.`;
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -44,9 +42,9 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Clínica Aura — Naturalidade, cuidado e precisão em cada detalhe" },
+      { title: `${CLINIC.name} — Naturalidade, cuidado e precisão em cada detalhe` },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Clínica Aura — Naturalidade, cuidado e precisão" },
+      { property: "og:title", content: `${CLINIC.name} — Naturalidade, cuidado e precisão` },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -86,14 +84,14 @@ function BookButton({
   className,
   style,
 }: {
-  variant?: "primary" | "light";
+  variant?: "primary" | "glass";
   className?: string;
   style?: CSSProperties;
 }) {
   const { openBooking } = useBooking();
   return (
     <PillButton
-      variant={variant ?? "primary"}
+      variant={variant ?? "glass"}
       className={className}
       {...(style ? { style } : {})}
       onClick={() => openBooking()}
@@ -125,7 +123,7 @@ function Hero() {
           <h1 className="type-display hero-rise text-primary-foreground" style={revealDelay(300)}>
             Naturalidade, cuidado e precisão em cada detalhe
           </h1>
-          <BookButton variant="light" className="hero-rise" style={revealDelay(450)} />
+          <BookButton className="hero-rise" style={revealDelay(450)} />
         </div>
       </div>
     </section>
@@ -161,7 +159,7 @@ function ProceduresStrip() {
 
 function Results() {
   return (
-    <section id="resultados" className="py-16 md:py-24">
+    <section id="resultados" className="scroll-mt-24 py-16 md:py-24">
       <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-12 lg:gap-16`}>
         <SectionHeading
           eyebrow="Antes e Depois"
@@ -191,7 +189,11 @@ function Results() {
 
 function Gallery() {
   return (
-    <section id="resultados-reais" aria-label="Resultados reais" className="pb-16 md:pb-24">
+    <section
+      id="resultados-reais"
+      aria-label="Resultados reais"
+      className="scroll-mt-24 pb-16 md:pb-24"
+    >
       <div className={CONTAINER}>
         <SectionHeading
           eyebrow="Galeria"
@@ -213,7 +215,7 @@ function Gallery() {
             [...RESULTS_GALLERY, ...RESULTS_GALLERY].map((photo, index) => (
               <figure
                 key={`${photo.src}-${index}`}
-                className="reveal-mask relative aspect-[3/4] w-[62vw] shrink-0 overflow-hidden bg-muted sm:w-[36vw] lg:w-[24vw]"
+                className="reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden bg-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"
                 style={revealDelay(Math.min(index, 4) * 90)}
               >
                 <img
@@ -239,7 +241,7 @@ function Gallery() {
 
 function HowItWorks() {
   return (
-    <section id="clinica" className="border-y border-border bg-card py-16 md:py-24">
+    <section id="clinica" className="scroll-mt-24 border-y border-border bg-card py-16 md:py-24">
       <div className={CONTAINER}>
         <SectionHeading
           eyebrow="Como Funciona"
@@ -293,7 +295,7 @@ function QuoteBanner() {
 
 function Faq() {
   return (
-    <section id="faq" className="py-16 md:py-24">
+    <section id="faq" className="scroll-mt-24 py-16 md:py-24">
       <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
         <div className="reveal flex flex-col items-start gap-8 lg:sticky lg:top-10 lg:col-span-5 lg:self-start">
           <SectionHeading eyebrow="Dúvidas Frequentes" title="Perguntas e respostas">
@@ -327,7 +329,7 @@ function Faq() {
 
 function FinalCta() {
   return (
-    <section className="border-t border-border py-16 md:py-24">
+    <section className="border-t border-border pt-8 pb-12 md:pt-12 md:pb-16">
       <div className={CONTAINER}>
         <div className="reveal relative isolate flex min-h-[380px] flex-col items-center justify-center gap-6 overflow-hidden rounded-[20px] px-6 py-16 text-center sm:min-h-[460px] sm:px-12">
           <ParallaxImage src="/media/banner-avaliacao.jpg" width={1920} height={1280} />
@@ -336,7 +338,7 @@ function FinalCta() {
           <h2 className="type-headline max-w-2xl text-primary-foreground">
             Pronta para cuidar da sua pele com naturalidade?
           </h2>
-          <BookButton variant="light" className="mt-2" />
+          <BookButton className="mt-2" />
         </div>
       </div>
     </section>
@@ -387,11 +389,7 @@ function Footer() {
             <div className="flex flex-col gap-5 md:col-span-4">
               <span className="type-eyebrow text-muted-foreground">Atendimento e Contato</span>
               <div className="flex flex-col gap-3">
-                <p className="type-small text-muted-foreground">
-                  {LOCATION.street}
-                  <br />
-                  {LOCATION.district} · {LOCATION.zip}
-                </p>
+                <p className="type-small text-muted-foreground">{LOCATION.fullAddress}</p>
                 <p className="type-small text-muted-foreground">{CLINIC.hours}</p>
                 <a href={CLINIC.phoneHref} className={linkClass}>
                   Telefone: {CLINIC.phone}
@@ -402,9 +400,14 @@ function Footer() {
                 <a href={`https://wa.me/${CLINIC.whatsappNumber}`} className={linkClass}>
                   WhatsApp: {CLINIC.phone}
                 </a>
-                <span className="type-small text-muted-foreground">
-                  Instagram {CLINIC.instagram}
-                </span>
+                <a
+                  href={CLINIC.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  Instagram @{CLINIC.instagramUser}
+                </a>
               </div>
             </div>
           </div>
@@ -414,7 +417,7 @@ function Footer() {
               {CLINIC.name}
             </span>
             <span className="text-xs font-normal text-muted-foreground">
-              © 2026 Clínica Aura. Todos os direitos reservados.
+              © 2026 {CLINIC.name}. Todos os direitos reservados.
             </span>
           </div>
         </div>

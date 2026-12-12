@@ -2,6 +2,8 @@ import { Star } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
+import { CLINIC } from "@/config/clinica";
+
 import { GOOGLE_REVIEWS, TESTIMONIALS } from "./content";
 import { pillButtonVariants } from "./pill-button";
 import { revealDelay } from "./reveal";
@@ -66,7 +68,10 @@ export function Testimonials() {
   const { featured, others } = TESTIMONIALS;
 
   return (
-    <section id="depoimentos" className="border-y border-border bg-card py-16 md:py-24">
+    <section
+      id="depoimentos"
+      className="scroll-mt-24 border-y border-border bg-card py-16 md:py-24"
+    >
       <div className={CONTAINER}>
         <div className="reveal flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading eyebrow="Depoimentos de Pacientes" title="O que dizem sobre nós">
@@ -91,7 +96,7 @@ export function Testimonials() {
               </div>
             </div>
             <a
-              href={GOOGLE_REVIEWS.url}
+              href={CLINIC.googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(pillButtonVariants({ variant: "outline" }), "h-11 px-6")}

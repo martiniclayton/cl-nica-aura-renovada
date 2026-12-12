@@ -2,8 +2,8 @@ import { Clock, MapPin, Navigation, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
+import { CLINIC, LOCATION, mapsDirectionsUrl, mapsEmbedUrl, mapsPlaceUrl } from "@/config/clinica";
 
-import { CLINIC, LOCATION, mapsDirectionsUrl, mapsEmbedUrl, mapsPlaceUrl } from "./content";
 import { pillButtonVariants } from "./pill-button";
 import { CONTAINER, SectionHeading } from "./section-heading";
 
@@ -24,10 +24,13 @@ function Row({ icon, title, children }: { icon: ReactNode; title: string; childr
 const LINK =
   "underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-hidden";
 
-/** Address, hours and contact next to an embedded Google map (data in content.ts). */
+/** Address, hours and contact next to an embedded Google map. */
 export function Location() {
   return (
-    <section id="localizacao" className="border-t border-border bg-card py-16 md:py-24">
+    <section
+      id="localizacao"
+      className="scroll-mt-24 border-t border-border bg-card py-16 md:py-24"
+    >
       <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
         <div className="reveal flex flex-col gap-8 lg:col-span-5">
           <SectionHeading eyebrow="Localização" title="Onde estamos">
@@ -39,9 +42,7 @@ export function Location() {
               icon={<MapPin className="size-4" strokeWidth={1.5} aria-hidden="true" />}
               title="Endereço"
             >
-              <span>{LOCATION.street}</span>
-              <span>{LOCATION.district}</span>
-              <span className="text-muted-foreground">{LOCATION.zip}</span>
+              <span>{LOCATION.fullAddress}</span>
             </Row>
             <Row
               icon={<Clock className="size-4" strokeWidth={1.5} aria-hidden="true" />}

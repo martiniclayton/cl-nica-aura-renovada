@@ -11,9 +11,10 @@ export function Doctor() {
   const { openBooking } = useBooking();
 
   return (
-    <section id="quem-cuida" className="border-y border-border bg-card py-16 md:py-24">
+    <section id="quem-cuida" className="scroll-mt-24 border-y border-border bg-card py-16 md:py-24">
       <div className={`${CONTAINER} grid min-w-0 items-center gap-10 lg:grid-cols-12 lg:gap-16`}>
-        <div className="reveal lg:col-span-5">
+        <div className="reveal flex flex-col gap-4 lg:col-span-5">
+          <span className="type-eyebrow text-muted-foreground lg:hidden">Quem cuida de você</span>
           <div className="aspect-[4/5] overflow-hidden rounded-[20px] bg-muted">
             <img
               src={DOCTOR.photo}
@@ -28,7 +29,9 @@ export function Doctor() {
 
         <div className="reveal flex flex-col gap-8 lg:col-span-7" style={revealDelay(120)}>
           <div className="flex max-w-xl flex-col gap-4">
-            <span className="type-eyebrow text-muted-foreground">Quem cuida de você</span>
+            <span className="type-eyebrow text-muted-foreground hidden lg:block">
+              Quem cuida de você
+            </span>
             <h2 className="type-headline text-foreground">{DOCTOR.name}</h2>
             <div className="flex flex-col gap-1">
               <span className="type-title text-foreground">{DOCTOR.specialty}</span>
@@ -65,7 +68,9 @@ export function Doctor() {
           </div>
 
           <div>
-            <PillButton onClick={() => openBooking()}>Agendar avaliação</PillButton>
+            <PillButton variant="glass" onClick={() => openBooking()}>
+              Agendar avaliação
+            </PillButton>
           </div>
         </div>
       </div>

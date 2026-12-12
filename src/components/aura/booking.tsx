@@ -17,8 +17,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { CLINIC } from "@/config/clinica";
 
-import { CLINIC, TREATMENTS } from "./content";
+import { TREATMENTS } from "./content";
 import { PillButton } from "./pill-button";
 
 const NO_PREFERENCE = "Ainda não sei — quero orientação";

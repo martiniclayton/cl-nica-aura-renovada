@@ -10,6 +10,8 @@ export const pillButtonVariants = cva(
       variant: {
         primary: "bg-primary text-primary-foreground hover:bg-primary/85",
         light: "bg-card text-foreground shadow-sm hover:bg-card/90",
+        glass:
+          "border border-black/10 bg-white/75 text-neutral-900 shadow-sm backdrop-blur-md hover:bg-white/90",
         outline: "border border-input bg-transparent text-foreground hover:border-foreground",
       },
     },

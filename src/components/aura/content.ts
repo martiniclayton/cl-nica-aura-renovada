@@ -1,17 +1,5 @@
 export type TreatmentCategory = "facial" | "corporal";
 
-export const CLINIC = {
-  name: "Clínica Aura",
-  whatsappNumber: "5511999990000",
-  phoneLabel: "(11) 99999-0000 · WhatsApp",
-  // TROCAR: telefone de exemplo. Use o telefone real da clínica.
-  phone: "(11) 99999-0000",
-  phoneHref: "tel:+5511999990000",
-  email: "contato@clinicaaura.com.br",
-  instagram: "@clinicaaura",
-  hours: "Segunda a sexta, 9h às 19h · Sábado, 9h às 13h",
-} as const;
-
 export const PROCEDURES_STRIP = [
   "Bioestimuladores de Colágeno",
   "Harmonização Sutil",
@@ -149,7 +137,6 @@ export const GOOGLE_REVIEWS = {
   rating: "5,0",
   stars: 5,
   count: 128,
-  url: "https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Aura+S%C3%A3o+Paulo",
 } as const;
 
 export const TESTIMONIALS = {
@@ -199,6 +186,36 @@ export const RESULTS_GALLERY = [
     src: "/media/galeria-4.jpg",
     caption: "Revitalização e Drenagem",
     alt: "Sessão de drenagem facial e cuidado pós-procedimento",
+  },
+  {
+    src: "/media/tratamento-bioestimuladores-colageno.jpg",
+    caption: "Bioestimuladores de Colágeno",
+    alt: "Médica marcando pontos de aplicação no rosto de uma paciente",
+  },
+  {
+    src: "/media/tratamento-harmonizacao-sutil.jpg",
+    caption: "Harmonização Sutil",
+    alt: "Médica avaliando o contorno do rosto de uma paciente",
+  },
+  {
+    src: "/media/tratamento-toxina-botulinica.jpg",
+    caption: "Toxina Botulínica",
+    alt: "Avaliação das linhas de expressão na testa de uma paciente",
+  },
+  {
+    src: "/media/tratamento-bioestimulacao-corporal.jpg",
+    caption: "Bioestimulação Corporal",
+    alt: "Profissional avaliando a pele do braço de uma paciente",
+  },
+  {
+    src: "/media/tratamento-ultrassom-microfocado.jpg",
+    caption: "Ultrassom Microfocado",
+    alt: "Equipamento de ultrassom microfocado ao lado da maca",
+  },
+  {
+    src: "/media/tratamento-revitalizacao-drenagem.jpg",
+    caption: "Revitalização e Drenagem",
+    alt: "Mãos preparando ativos para a sessão de drenagem",
   },
 ] as const;
 
@@ -272,32 +289,6 @@ export const CLINIC_PHOTOS = [
     alt: "Cantinho do café com máquina e xícaras",
   },
 ] as const;
-
-// ---------------------------------------------------------------------------
-// TROCAR: endereço de EXEMPLO em São Paulo. Coloque o endereço real da
-// clínica; o mapa e os botões do Google Maps usam `mapsQuery`.
-// ---------------------------------------------------------------------------
-export const LOCATION = {
-  street: "Alameda Lorena, 1304 — Conjunto 82",
-  district: "Jardim Paulista, São Paulo — SP",
-  zip: "CEP 01424-001",
-  mapsQuery: "Alameda Lorena, 1304 - Jardim Paulista, São Paulo - SP, 01424-001",
-  hours: [
-    { days: "Segunda a sexta", time: "9h às 19h" },
-    { days: "Sábado", time: "9h às 13h" },
-    { days: "Domingo e feriados", time: "Fechado" },
-  ],
-} as const;
-
-export function mapsEmbedUrl() {
-  return `https://www.google.com/maps?q=${encodeURIComponent(LOCATION.mapsQuery)}&z=16&output=embed`;
-}
-export function mapsDirectionsUrl() {
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(LOCATION.mapsQuery)}`;
-}
-export function mapsPlaceUrl() {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(LOCATION.mapsQuery)}`;
-}
 
 // Rodapé
 export const NAV_LINKS = [

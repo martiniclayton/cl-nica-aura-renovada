@@ -60,7 +60,7 @@ export function ClinicTour() {
     setLightbox((value) => (value === null ? value : (value + delta + TOTAL) % TOTAL));
 
   return (
-    <section id="conheca" className="py-16 md:py-24">
+    <section id="conheca" className="scroll-mt-24 pt-16 pb-8 md:pt-24 md:pb-12">
       <div className={CONTAINER}>
         <SectionHeading eyebrow="Nosso espaço" title="Conheça a clínica" className="reveal">
           Ambientes pensados para receber você com conforto, privacidade e tranquilidade, da chegada
@@ -155,7 +155,7 @@ export function ClinicTour() {
 
         <div
           id="sobre-clinica"
-          className="reveal mt-14 grid gap-10 border-t border-border pt-12 md:mt-20 md:pt-16 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:gap-16"
+          className="reveal scroll-mt-24 mt-14 grid gap-10 border-t border-border pt-12 md:mt-20 md:pt-16 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:gap-16"
         >
           <div className="flex flex-col gap-5">
             <h3 className="type-headline text-foreground">
@@ -167,7 +167,9 @@ export function ClinicTour() {
               apenas o que faz sentido, priorizando resultados naturais e seguros.
             </p>
             <div className="mt-3 flex flex-col gap-3 sm:flex-row">
-              <PillButton onClick={() => openBooking()}>Agendar avaliação</PillButton>
+              <PillButton variant="glass" onClick={() => openBooking()}>
+                Agendar avaliação
+              </PillButton>
               <a href="#procedimentos" className={pillButtonVariants({ variant: "outline" })}>
                 Conhecer tratamentos
               </a>

@@ -2,9 +2,10 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
+import { CLINIC } from "@/config/clinica";
 
 import { useBooking } from "./booking";
-import { CLINIC, HEADER_LINKS } from "./content";
+import { HEADER_LINKS } from "./content";
 import { PillButton } from "./pill-button";
 
 export function SiteNav() {
@@ -81,7 +82,7 @@ export function SiteNav() {
 
           <div className="flex items-center justify-end gap-2">
             <PillButton
-              variant={solid ? "primary" : "light"}
+              variant="glass"
               className="hidden h-10 px-5 sm:inline-flex"
               onClick={() => openBooking()}
             >
@@ -93,7 +94,7 @@ export function SiteNav() {
               aria-controls="menu-mobile"
               aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
               onClick={() => setMenuOpen((value) => !value)}
-              className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 hover:bg-current/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current"
+              className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 hover:bg-current/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current xl:hidden"
             >
               {menuOpen ? (
                 <X className="size-5" strokeWidth={1.5} aria-hidden="true" />
@@ -124,6 +125,7 @@ export function SiteNav() {
               ))}
             </ul>
             <PillButton
+              variant="glass"
               className="mt-5 w-full sm:hidden"
               onClick={() => {
                 setMenuOpen(false);
