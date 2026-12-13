@@ -17,6 +17,13 @@ import { revealDelay } from "./reveal";
 import { CONTAINER, SectionHeading } from "./section-heading";
 import { SiteNav } from "./site-nav";
 
+const GENERIC_COMPARISON = {
+  beforeSrc: "/media/resultado-antes.jpg",
+  afterSrc: "/media/resultado-depois.jpg",
+  beforeAlt: "Imagem ilustrativa antes do cuidado facial",
+  afterAlt: "Imagem ilustrativa depois do cuidado facial",
+} as const;
+
 function EvaluationCondition() {
   return <p className="type-small text-center text-muted-foreground">{CLINIC.avaliacaoTexto}</p>;
 }
@@ -123,6 +130,22 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
                   {paragraph}
                 </p>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-16 md:py-24">
+          <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-12 lg:gap-16`}>
+            <SectionHeading
+              eyebrow="Antes e depois"
+              title="Comparação ilustrativa"
+              className="reveal lg:col-span-5"
+            >
+              Imagens ilustrativas. Os resultados variam conforme a avaliação e o acompanhamento
+              individual, sem promessa de resultado idêntico.
+            </SectionHeading>
+            <div className="reveal lg:col-span-7" style={revealDelay(120)}>
+              <BeforeAfter {...(treatment.comparison ?? GENERIC_COMPARISON)} />
             </div>
           </div>
         </section>
@@ -237,26 +260,51 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
           </div>
         </section>
 
-        {treatment.comparison ? (
+        {CLINIC.mostrarPrecos ? (
           <section className="py-16 md:py-24">
-            <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-12 lg:gap-16`}>
-              <SectionHeading
-                eyebrow="Antes e depois"
-                title="Comparação ilustrativa"
-                className="reveal lg:col-span-5"
-              >
-                Este comparador é apenas ilustrativo. Cada caso é avaliado individualmente e os
-                resultados variam.
-              </SectionHeading>
-              <div className="reveal lg:col-span-7" style={revealDelay(120)}>
-                <BeforeAfter {...treatment.comparison} />
-                <p className="mt-4 text-[0.8125rem] text-muted-foreground">
-                  Imagens ilustrativas. Não representam promessa de resultado.
+            <div className={CONTAINER}>
+              <div className="reveal flex flex-col gap-6 rounded-[20px] border border-border bg-card p-7 sm:p-10 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <span className="type-eyebrow text-muted-foreground">Faixa de preço</span>
+                  <p className="type-headline mt-4 text-foreground">{treatment.price}</p>
+                  <p className="type-small mt-3 text-muted-foreground">{CLINIC.parcelamento}</p>
+                </div>
+                <p className="type-small max-w-lg text-muted-foreground">
+                  O valor final depende da avaliação.
                 </p>
               </div>
             </div>
           </section>
         ) : null}
+
+        <section className="border-t border-border pt-8 pb-12 md:pt-12 md:pb-16">
+          <div className={CONTAINER}>
+            <div className="reveal flex flex-col items-center gap-5 rounded-[20px] bg-primary px-6 py-14 text-center text-primary-foreground sm:px-12">
+              <span className="type-eyebrow text-primary-foreground/75">Próximo passo</span>
+              <h2 className="type-headline max-w-2xl">
+                Agende uma avaliação para {treatment.title}
+              </h2>
+              <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+                <PillButton
+                  variant="glass"
+                  onClick={() => openBooking(treatment.title)}
+                  aria-label={`Agendar avaliação para ${treatment.title}`}
+                >
+                  Agendar avaliação
+                </PillButton>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={pillButtonVariants({ variant: "glass" })}
+                >
+                  Conversar no WhatsApp
+                </a>
+              </div>
+              <EvaluationCondition />
+            </div>
+          </div>
+        </section>
 
         <section className="border-y border-border bg-card py-16 md:py-24">
           <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
@@ -283,52 +331,6 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
                 </AccordionItem>
               ))}
             </Accordion>
-          </div>
-        </section>
-
-        {CLINIC.mostrarPrecos ? (
-          <section className="py-16 md:py-24">
-            <div className={CONTAINER}>
-              <div className="reveal flex flex-col gap-6 rounded-[20px] border border-border bg-card p-7 sm:p-10 md:flex-row md:items-end md:justify-between">
-                <div>
-                  <span className="type-eyebrow text-muted-foreground">Faixa de preço</span>
-                  <p className="type-headline mt-4 text-foreground">{treatment.price}</p>
-                  <p className="type-small mt-3 text-muted-foreground">{CLINIC.parcelamento}</p>
-                </div>
-                <p className="type-small max-w-lg text-muted-foreground">
-                  O valor final depende da avaliação.
-                </p>
-              </div>
-            </div>
-          </section>
-        ) : null}
-
-        <section className="border-t border-border pt-8 pb-12 md:pt-12 md:pb-16">
-          <div className={CONTAINER}>
-            <div className="reveal flex flex-col items-center gap-5 rounded-[20px] bg-primary px-6 py-14 text-center text-primary-foreground sm:px-12">
-              <span className="type-eyebrow text-primary-foreground/75">Próximo passo</span>
-              <h2 className="type-headline max-w-2xl">
-                Agende uma avaliação para {treatment.title}
-              </h2>
-              <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={pillButtonVariants({ variant: "glass" })}
-                >
-                  Conversar no WhatsApp
-                </a>
-                <PillButton
-                  variant="glass"
-                  onClick={() => openBooking(treatment.title)}
-                  aria-label={`Agendar avaliação para ${treatment.title}`}
-                >
-                  Agendar avaliação
-                </PillButton>
-              </div>
-              <EvaluationCondition />
-            </div>
           </div>
         </section>
 
