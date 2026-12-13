@@ -8,7 +8,7 @@ import { useBooking } from "./booking";
 import { HEADER_LINKS } from "./content";
 import { PillButton } from "./pill-button";
 
-export function SiteNav() {
+export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
   const { openBooking } = useBooking();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,14 +31,15 @@ export function SiteNav() {
 
   // Over the photo the bar is transparent with light text; once the page moves
   // (or the mobile menu opens) it becomes frosted glass with ink text.
-  const solid = scrolled || menuOpen;
+  const solid = forceSolid || scrolled || menuOpen;
+  const floating = forceSolid || scrolled;
 
   return (
     <header
       data-solid={solid}
       className={cn(
         "fixed z-40 transition-[top,left,right] duration-300 ease-calm",
-        scrolled ? "inset-x-0 top-0" : "inset-x-3 top-3 sm:inset-x-5 sm:top-5",
+        floating ? "inset-x-0 top-0" : "inset-x-3 top-3 sm:inset-x-5 sm:top-5",
       )}
     >
       <div
@@ -52,7 +53,7 @@ export function SiteNav() {
       >
         <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-7 xl:grid-cols-[auto_minmax(0,1fr)_auto]">
           <a
-            href="#inicio"
+            href="/"
             className="flex w-fit items-center focus-visible:outline-hidden focus-visible:underline"
           >
             <img
@@ -70,7 +71,7 @@ export function SiteNav() {
               {HEADER_LINKS.filter((link) => link.inline).map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={`/${link.href}`}
                     className="text-[0.8125rem] font-normal whitespace-nowrap opacity-80 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:underline"
                   >
                     {link.label}
@@ -115,7 +116,7 @@ export function SiteNav() {
               {HEADER_LINKS.map((link) => (
                 <li key={link.href} className="border-b border-border/70">
                   <a
-                    href={link.href}
+                    href={`/${link.href}`}
                     onClick={() => setMenuOpen(false)}
                     className="block py-4 text-base font-normal text-foreground"
                   >

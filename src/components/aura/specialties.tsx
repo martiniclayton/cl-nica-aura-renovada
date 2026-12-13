@@ -1,11 +1,11 @@
-import { getRouteApi } from "@tanstack/react-router";
+import { getRouteApi, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
+import { CLINIC } from "@/config/clinica";
 import { cn } from "@/lib/utils";
 
-import { useBooking } from "./booking";
 import { CATEGORY_LABEL, TREATMENTS, type TreatmentCategory } from "./content";
-import { PillButton } from "./pill-button";
+import { pillButtonVariants } from "./pill-button";
 import { revealDelay } from "./reveal";
 import { CONTAINER, SectionHeading } from "./section-heading";
 
@@ -21,7 +21,6 @@ const FILTERS: ReadonlyArray<{ value: Filter; label: string }> = [
 export function Specialties() {
   const { categoria } = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
-  const { openBooking } = useBooking();
   const active: Filter = categoria ?? "todos";
 
   const visible = TREATMENTS.filter((item) => active === "todos" || item.category === active);
@@ -102,19 +101,28 @@ export function Specialties() {
                     <p className="type-small min-w-0 break-words text-primary-foreground/85">
                       {item.description}
                     </p>
-                    <PillButton
-                      variant="glass"
-                      onClick={() => openBooking(item.title)}
-                      aria-label={`Agendar avaliação para ${item.title}`}
-                      className="mt-4 h-11 self-start px-6"
-                    >
-                      Agendar avaliação
-                      <ArrowRight
-                        className="size-4 transition-transform duration-300 ease-calm group-hover:translate-x-1"
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                      />
-                    </PillButton>
+                    {CLINIC.mostrarPrecos ? (
+                      <div className="mt-2 flex flex-col gap-1 text-primary-foreground">
+                        <span className="text-sm font-medium">{item.price}</span>
+                        <span className="text-xs text-primary-foreground/75">
+                          {CLINIC.parcelamento}
+                        </span>
+                      </div>
+                    ) : null}
+                    <div className="mt-4">
+                      <Link
+                        to="/tratamentos/$slug"
+                        params={{ slug: item.slug }}
+                        className={cn(pillButtonVariants({ variant: "glass" }), "h-11 px-5")}
+                      >
+                        Saiba mais
+                        <ArrowRight
+                          className="size-4 transition-transform duration-300 ease-calm group-hover:translate-x-1"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </div>
                   </div>
                 </article>
               </div>
