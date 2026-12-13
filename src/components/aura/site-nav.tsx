@@ -8,7 +8,7 @@ import { useBooking } from "./booking";
 import { HEADER_LINKS } from "./content";
 import { PillButton } from "./pill-button";
 
-export function SiteNav() {
+export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
   const { openBooking } = useBooking();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,14 +31,15 @@ export function SiteNav() {
 
   // Over the photo the bar is transparent with light text; once the page moves
   // (or the mobile menu opens) it becomes frosted glass with ink text.
-  const solid = scrolled || menuOpen;
+  const solid = forceSolid || scrolled || menuOpen;
+  const floating = forceSolid || scrolled;
 
   return (
     <header
       data-solid={solid}
       className={cn(
         "fixed z-40 transition-[top,left,right] duration-300 ease-calm",
-        scrolled ? "inset-x-0 top-0" : "inset-x-3 top-3 sm:inset-x-5 sm:top-5",
+        floating ? "inset-x-0 top-0" : "inset-x-3 top-3 sm:inset-x-5 sm:top-5",
       )}
     >
       <div

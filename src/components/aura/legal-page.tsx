@@ -20,7 +20,7 @@ export function LegalPage({
 }) {
   return (
     <>
-      <SiteNav />
+      <SiteNav forceSolid />
       <main className="pb-16 pt-28 md:pb-24 md:pt-36">
         <div className={`${CONTAINER} max-w-4xl`}>
           <SectionHeading eyebrow={eyebrow} title={title} className="reveal">

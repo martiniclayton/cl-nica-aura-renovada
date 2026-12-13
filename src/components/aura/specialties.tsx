@@ -4,9 +4,8 @@ import { ArrowRight } from "lucide-react";
 import { CLINIC } from "@/config/clinica";
 import { cn } from "@/lib/utils";
 
-import { useBooking } from "./booking";
 import { CATEGORY_LABEL, TREATMENTS, type TreatmentCategory } from "./content";
-import { PillButton, pillButtonVariants } from "./pill-button";
+import { pillButtonVariants } from "./pill-button";
 import { revealDelay } from "./reveal";
 import { CONTAINER, SectionHeading } from "./section-heading";
 
@@ -22,7 +21,6 @@ const FILTERS: ReadonlyArray<{ value: Filter; label: string }> = [
 export function Specialties() {
   const { categoria } = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
-  const { openBooking } = useBooking();
   const active: Filter = categoria ?? "todos";
 
   const visible = TREATMENTS.filter((item) => active === "todos" || item.category === active);
@@ -98,11 +96,6 @@ export function Specialties() {
                   <span className="type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full bg-card px-3 text-foreground shadow-sm">
                     {CATEGORY_LABEL[item.category]}
                   </span>
-                  {item.protocol ? (
-                    <span className="type-eyebrow absolute top-4 right-4 max-w-[55%] rounded-full bg-card/90 px-3 py-1.5 text-right text-foreground shadow-sm backdrop-blur-md">
-                      {item.protocol}
-                    </span>
-                  ) : null}
                   <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
                     <h3 className="type-title min-w-0 break-words">{item.title}</h3>
                     <p className="type-small min-w-0 break-words text-primary-foreground/85">
@@ -116,7 +109,7 @@ export function Specialties() {
                         </span>
                       </div>
                     ) : null}
-                    <div className="mt-4 flex flex-wrap gap-2">
+                    <div className="mt-4">
                       <Link
                         to="/tratamentos/$slug"
                         params={{ slug: item.slug }}
@@ -129,14 +122,6 @@ export function Specialties() {
                           aria-hidden="true"
                         />
                       </Link>
-                      <PillButton
-                        variant="glass"
-                        onClick={() => openBooking(item.title)}
-                        aria-label={`Agendar avaliação para ${item.title}`}
-                        className="h-11 px-5"
-                      >
-                        Agendar avaliação
-                      </PillButton>
                     </div>
                   </div>
                 </article>

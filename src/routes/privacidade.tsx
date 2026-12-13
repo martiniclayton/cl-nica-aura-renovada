@@ -26,7 +26,7 @@ function PrivacyRoute() {
       <LegalPage
         eyebrow="Privacidade"
         title="Política de Privacidade"
-        intro="Este texto padrão descreve o tratamento de dados pessoais neste modelo de site e deve ser revisado pela clínica antes da publicação."
+        intro="Entenda como seus dados são utilizados para responder ao seu contato e organizar o agendamento."
         sections={[
           {
             title: "Dados coletados",

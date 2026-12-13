@@ -26,7 +26,7 @@ function TermsRoute() {
       <LegalPage
         eyebrow="Termos"
         title="Termos de Uso"
-        intro="Este texto padrão deve ser adaptado e revisado pela clínica antes da publicação."
+        intro="Informações essenciais sobre o uso deste site e a solicitação de atendimento."
         sections={[
           {
             title: "Uso do site",
@@ -49,7 +49,7 @@ function TermsRoute() {
           {
             title: "Propriedade intelectual",
             paragraphs: [
-              "Textos, marcas, imagens e elementos gráficos deste modelo pertencem aos respectivos titulares e não podem ser reutilizados sem autorização.",
+              "Textos, marcas, imagens e elementos gráficos deste site pertencem aos respectivos titulares e não podem ser reutilizados sem autorização.",
             ],
           },
           {

@@ -196,7 +196,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
           <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
             <div className="reveal lg:col-span-5">
               <SectionHeading eyebrow="Sessões e duração" title="Um plano definido na avaliação">
-                Os números abaixo são rascunhos de exemplo e podem mudar conforme o caso.
+                A quantidade de sessões e a duração são definidas conforme o caso.
               </SectionHeading>
               <dl className="mt-8 grid grid-cols-2 gap-4">
                 <div className="rounded-[20px] border border-border p-5">
@@ -245,8 +245,8 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
                 title="Comparação ilustrativa"
                 className="reveal lg:col-span-5"
               >
-                Este comparador é apenas ilustrativo para o modelo. Cada caso é avaliado
-                individualmente e os resultados variam.
+                Este comparador é apenas ilustrativo. Cada caso é avaliado individualmente e os
+                resultados variam.
               </SectionHeading>
               <div className="reveal lg:col-span-7" style={revealDelay(120)}>
                 <BeforeAfter {...treatment.comparison} />
@@ -296,8 +296,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
                   <p className="type-small mt-3 text-muted-foreground">{CLINIC.parcelamento}</p>
                 </div>
                 <p className="type-small max-w-lg text-muted-foreground">
-                  Valores de exemplo substituíveis. O valor final depende da avaliação e do
-                  protocolo indicado.
+                  O valor final depende da avaliação.
                 </p>
               </div>
             </div>
@@ -311,14 +310,23 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
               <h2 className="type-headline max-w-2xl">
                 Agende uma avaliação para {treatment.title}
               </h2>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={pillButtonVariants({ variant: "glass" })}
-              >
-                Conversar no WhatsApp
-              </a>
+              <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={pillButtonVariants({ variant: "glass" })}
+                >
+                  Conversar no WhatsApp
+                </a>
+                <PillButton
+                  variant="glass"
+                  onClick={() => openBooking(treatment.title)}
+                  aria-label={`Agendar avaliação para ${treatment.title}`}
+                >
+                  Agendar avaliação
+                </PillButton>
+              </div>
               <EvaluationCondition />
             </div>
           </div>

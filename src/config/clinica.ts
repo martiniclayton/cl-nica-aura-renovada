@@ -438,7 +438,7 @@ export const TREATMENT_DATA: readonly Treatment[] = [
       {
         question: "Quantas sessões são recomendadas?",
         answer:
-          "A frequência é definida conforme os objetivos e a resposta individual. O exemplo de quatro a seis sessões é apenas uma referência.",
+          "A frequência é definida conforme os objetivos e a resposta individual. A indicação de quatro a seis sessões é apenas uma referência.",
       },
       {
         question: "A sessão é dolorosa?",

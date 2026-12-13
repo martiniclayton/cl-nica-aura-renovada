@@ -90,6 +90,7 @@ export const TESTIMONIALS = {
     {
       name: "Mariana Teixeira",
       treatment: "Ultrassom Microfocado",
+      tag: "Ultrassom Microfocado",
       date: "há 1 mês",
       quote:
         "O acompanhamento nos dias seguintes foi o que mais me deu tranquilidade. Recebi as orientações por escrito logo ao sair e, na revisão de quinze dias, cada detalhe da recuperação foi conferido com atenção.",
@@ -97,6 +98,7 @@ export const TESTIMONIALS = {
     {
       name: "Beatriz Moura",
       treatment: "Harmonização Sutil",
+      tag: "Harmonização Sutil",
       date: "há 3 semanas",
       quote:
         "Fui atendida exatamente no horário marcado, sem sala de espera cheia. O ambiente silencioso e a escuta atenta da equipe tornaram a consulta leve do início ao fim.",

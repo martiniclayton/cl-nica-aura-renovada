@@ -73,7 +73,12 @@ export function Testimonials() {
                 style={revealDelay((index + 1) * 120)}
               >
                 <div className="flex flex-col gap-5">
-                  <Stars />
+                  <div className="flex items-center justify-between gap-4">
+                    <Stars />
+                    <span className="type-eyebrow text-right text-muted-foreground">
+                      {item.tag}
+                    </span>
+                  </div>
                   <blockquote className="type-body text-foreground">“{item.quote}”</blockquote>
                 </div>
                 <Author name={item.name} treatment={item.treatment} date={item.date} />
