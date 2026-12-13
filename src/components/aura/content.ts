@@ -1,4 +1,6 @@
-export type TreatmentCategory = "facial" | "corporal";
+import { TREATMENT_DATA, type TreatmentCategory } from "@/config/clinica";
+
+export type { TreatmentCategory } from "@/config/clinica";
 
 export const PROCEDURES_STRIP = [
   "Bioestimuladores de Colágeno",
@@ -9,62 +11,7 @@ export const PROCEDURES_STRIP = [
   "Revitalização e Drenagem",
 ] as const;
 
-export const TREATMENTS: ReadonlyArray<{
-  title: string;
-  category: TreatmentCategory;
-  description: string;
-  image: string;
-  imageAlt: string;
-}> = [
-  {
-    title: "Bioestimuladores de Colágeno",
-    category: "facial",
-    description:
-      "Estímulo gradual da firmeza e elasticidade cutânea, promovendo sustentação e viço de forma progressiva.",
-    image: "/media/tratamento-bioestimuladores-colageno.jpg",
-    imageAlt: "Médica marcando pontos de aplicação no rosto de uma paciente",
-  },
-  {
-    title: "Harmonização Sutil",
-    category: "facial",
-    description:
-      "Equilíbrio de proporções e contorno facial com preenchimento estratégico e respeito absoluto aos traços naturais.",
-    image: "/media/tratamento-harmonizacao-sutil.jpg",
-    imageAlt: "Médica avaliando o contorno do rosto de uma paciente",
-  },
-  {
-    title: "Toxina Botulínica",
-    category: "facial",
-    description:
-      "Suavização de linhas dinâmicas de expressão preservando a leveza do olhar e a naturalidade dos movimentos.",
-    image: "/media/tratamento-toxina-botulinica.jpg",
-    imageAlt: "Avaliação das linhas de expressão na testa de uma paciente",
-  },
-  {
-    title: "Bioestimulação Corporal",
-    category: "corporal",
-    description:
-      "Protocolos voltados à firmeza e melhora da qualidade dérmica em áreas como abdômen, braços e glúteos.",
-    image: "/media/tratamento-bioestimulacao-corporal.jpg",
-    imageAlt: "Profissional avaliando a pele do braço de uma paciente",
-  },
-  {
-    title: "Ultrassom Microfocado",
-    category: "corporal",
-    description:
-      "Tecnologia não invasiva para sustentação tecidual, redução de flacidez localizada e definição de contorno.",
-    image: "/media/tratamento-ultrassom-microfocado.jpg",
-    imageAlt: "Equipamento de ultrassom microfocado ao lado da maca",
-  },
-  {
-    title: "Revitalização e Drenagem",
-    category: "corporal",
-    description:
-      "Associação personalizada de drenagem clínica e ativos para reduzir retenção e uniformizar a textura da pele.",
-    image: "/media/tratamento-revitalizacao-drenagem.jpg",
-    imageAlt: "Mãos preparando ativos para a sessão de drenagem",
-  },
-];
+export const TREATMENTS = TREATMENT_DATA;
 
 export const CATEGORY_LABEL: Record<TreatmentCategory, string> = {
   facial: "Facial",
@@ -129,21 +76,12 @@ export const FAQS = [
   },
 ] as const;
 
-// ---------------------------------------------------------------------------
-// TROCAR: nota e quantidade de avaliações são EXEMPLOS. Coloque a nota e o
-// total reais do perfil da clínica no Google, e o link do perfil em `url`.
-// ---------------------------------------------------------------------------
-export const GOOGLE_REVIEWS = {
-  rating: "5,0",
-  stars: 5,
-  count: 128,
-} as const;
-
 export const TESTIMONIALS = {
   featured: {
     name: "Camila Rezende",
     treatment: "Bioestimuladores e toxina botulínica",
     tag: "Avaliação e Protocolo Facial",
+    date: "há 2 semanas",
     quote:
       "Na minha primeira consulta, eu ainda tinha receio de ficar com o rosto marcado ou artificial. A Dra. Helena analisou minhas expressões em movimento, explicou o porquê de cada etapa do protocolo e até descartou procedimentos que eu achava que precisava. O processo todo durou cerca de quarenta minutos, com muita calma, e semanas depois o resultado apareceu de forma tão gradual que parecia apenas uma pele bem descansada.",
   },
@@ -152,12 +90,14 @@ export const TESTIMONIALS = {
     {
       name: "Mariana Teixeira",
       treatment: "Ultrassom Microfocado",
+      date: "há 1 mês",
       quote:
         "O acompanhamento nos dias seguintes foi o que mais me deu tranquilidade. Recebi as orientações por escrito logo ao sair e, na revisão de quinze dias, cada detalhe da recuperação foi conferido com atenção.",
     },
     {
       name: "Beatriz Moura",
       treatment: "Harmonização Sutil",
+      date: "há 3 semanas",
       quote:
         "Fui atendida exatamente no horário marcado, sem sala de espera cheia. O ambiente silencioso e a escuta atenta da equipe tornaram a consulta leve do início ao fim.",
     },

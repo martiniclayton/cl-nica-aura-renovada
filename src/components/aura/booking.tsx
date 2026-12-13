@@ -135,6 +135,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
                 <DialogDescription className="type-small text-muted-foreground">
                   Preencha seus dados e continue pelo WhatsApp da clínica para confirmar o horário.
                 </DialogDescription>
+                <p className="type-small mt-3 text-foreground">{CLINIC.avaliacaoTexto}</p>
               </DialogHeader>
 
               <form onSubmit={onSubmit} noValidate className="mt-7 flex flex-col gap-5">

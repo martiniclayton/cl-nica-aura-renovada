@@ -12,10 +12,9 @@ import { revealDelay, useScrollReveal } from "@/components/aura/reveal";
 import { SiteNav } from "@/components/aura/site-nav";
 import { Testimonials } from "@/components/aura/testimonials";
 import { BookingProvider, useBooking } from "@/components/aura/booking";
-import { CLINIC, LOCATION } from "@/config/clinica";
+import { CLINIC } from "@/config/clinica";
 import {
   FAQS,
-  NAV_LINKS,
   PROCEDURES_STRIP,
   RESULTS_GALLERY,
   STEPS,
@@ -24,6 +23,8 @@ import {
 import { PillButton } from "@/components/aura/pill-button";
 import { CONTAINER, SectionHeading } from "@/components/aura/section-heading";
 import { Specialties } from "@/components/aura/specialties";
+import { Technologies } from "@/components/aura/technologies";
+import { Footer } from "@/components/aura/footer";
 import {
   Accordion,
   AccordionContent,
@@ -64,6 +65,7 @@ function Index() {
         <ProceduresStrip />
         <Results />
         <Specialties />
+        <Technologies />
         <Gallery />
         <Doctor />
         <ClinicTour />
@@ -124,6 +126,12 @@ function Hero() {
             Naturalidade, cuidado e precisão em cada detalhe
           </h1>
           <BookButton className="hero-rise" style={revealDelay(450)} />
+          <span
+            className="hero-rise type-small text-primary-foreground/85"
+            style={revealDelay(525)}
+          >
+            {CLINIC.avaliacaoTexto}
+          </span>
         </div>
       </div>
     </section>
@@ -339,89 +347,9 @@ function FinalCta() {
             Pronta para cuidar da sua pele com naturalidade?
           </h2>
           <BookButton className="mt-2" />
+          <span className="type-small text-primary-foreground/85">{CLINIC.avaliacaoTexto}</span>
         </div>
       </div>
     </section>
-  );
-}
-
-function Footer() {
-  const { openBooking } = useBooking();
-  const linkClass =
-    "type-small text-muted-foreground transition-colors duration-200 hover:text-foreground";
-
-  return (
-    <footer id="contato" className="px-3 pb-3 sm:px-5 sm:pb-5">
-      <div className="mx-auto w-full max-w-[1400px] rounded-[20px] border border-border bg-card">
-        <div className={`${CONTAINER} py-12 md:py-16`}>
-          <div className="grid gap-10 md:grid-cols-12 md:gap-8">
-            <div className="flex flex-col gap-4 md:col-span-5">
-              <span className="text-2xl font-light tracking-tight text-foreground">
-                {CLINIC.name}
-              </span>
-              <p className="type-body max-w-xs text-muted-foreground">
-                Naturalidade, escuta e precisão clínica em cada etapa do cuidado com a sua pele.
-              </p>
-            </div>
-
-            <nav aria-label="Navegação do rodapé" className="flex flex-col gap-5 md:col-span-3">
-              <span className="type-eyebrow text-muted-foreground">Navegação</span>
-              <ul className="flex flex-col gap-3">
-                {NAV_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a href={link.href} className={linkClass}>
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => openBooking()}
-                    className={`${linkClass} cursor-pointer`}
-                  >
-                    Agendar avaliação
-                  </button>
-                </li>
-              </ul>
-            </nav>
-
-            <div className="flex flex-col gap-5 md:col-span-4">
-              <span className="type-eyebrow text-muted-foreground">Atendimento e Contato</span>
-              <div className="flex flex-col gap-3">
-                <p className="type-small text-muted-foreground">{LOCATION.fullAddress}</p>
-                <p className="type-small text-muted-foreground">{CLINIC.hours}</p>
-                <a href={CLINIC.phoneHref} className={linkClass}>
-                  Telefone: {CLINIC.phone}
-                </a>
-                <a href={`mailto:${CLINIC.email}`} className={linkClass}>
-                  {CLINIC.email}
-                </a>
-                <a href={`https://wa.me/${CLINIC.whatsappNumber}`} className={linkClass}>
-                  WhatsApp: {CLINIC.phone}
-                </a>
-                <a
-                  href={CLINIC.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                >
-                  Instagram @{CLINIC.instagramUser}
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-sm font-medium tracking-tight text-foreground">
-              {CLINIC.name}
-            </span>
-            <span className="text-xs font-normal text-muted-foreground">
-              © 2026 {CLINIC.name}. Todos os direitos reservados.
-            </span>
-          </div>
-        </div>
-      </div>
-    </footer>
   );
 }

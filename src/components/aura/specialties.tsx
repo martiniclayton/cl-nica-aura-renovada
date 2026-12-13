@@ -1,11 +1,12 @@
-import { getRouteApi } from "@tanstack/react-router";
+import { getRouteApi, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
+import { CLINIC } from "@/config/clinica";
 import { cn } from "@/lib/utils";
 
 import { useBooking } from "./booking";
 import { CATEGORY_LABEL, TREATMENTS, type TreatmentCategory } from "./content";
-import { PillButton } from "./pill-button";
+import { PillButton, pillButtonVariants } from "./pill-button";
 import { revealDelay } from "./reveal";
 import { CONTAINER, SectionHeading } from "./section-heading";
 
@@ -97,24 +98,46 @@ export function Specialties() {
                   <span className="type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full bg-card px-3 text-foreground shadow-sm">
                     {CATEGORY_LABEL[item.category]}
                   </span>
+                  {item.protocol ? (
+                    <span className="type-eyebrow absolute top-4 right-4 max-w-[55%] rounded-full bg-card/90 px-3 py-1.5 text-right text-foreground shadow-sm backdrop-blur-md">
+                      {item.protocol}
+                    </span>
+                  ) : null}
                   <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
                     <h3 className="type-title min-w-0 break-words">{item.title}</h3>
                     <p className="type-small min-w-0 break-words text-primary-foreground/85">
                       {item.description}
                     </p>
-                    <PillButton
-                      variant="glass"
-                      onClick={() => openBooking(item.title)}
-                      aria-label={`Agendar avaliação para ${item.title}`}
-                      className="mt-4 h-11 self-start px-6"
-                    >
-                      Agendar avaliação
-                      <ArrowRight
-                        className="size-4 transition-transform duration-300 ease-calm group-hover:translate-x-1"
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                      />
-                    </PillButton>
+                    {CLINIC.mostrarPrecos ? (
+                      <div className="mt-2 flex flex-col gap-1 text-primary-foreground">
+                        <span className="text-sm font-medium">{item.price}</span>
+                        <span className="text-xs text-primary-foreground/75">
+                          {CLINIC.parcelamento}
+                        </span>
+                      </div>
+                    ) : null}
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      <Link
+                        to="/tratamentos/$slug"
+                        params={{ slug: item.slug }}
+                        className={cn(pillButtonVariants({ variant: "glass" }), "h-11 px-5")}
+                      >
+                        Saiba mais
+                        <ArrowRight
+                          className="size-4 transition-transform duration-300 ease-calm group-hover:translate-x-1"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
+                      </Link>
+                      <PillButton
+                        variant="glass"
+                        onClick={() => openBooking(item.title)}
+                        aria-label={`Agendar avaliação para ${item.title}`}
+                        className="h-11 px-5"
+                      >
+                        Agendar avaliação
+                      </PillButton>
+                    </div>
                   </div>
                 </article>
               </div>

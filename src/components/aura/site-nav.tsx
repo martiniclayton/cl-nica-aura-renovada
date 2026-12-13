@@ -52,7 +52,7 @@ export function SiteNav() {
       >
         <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-7 xl:grid-cols-[auto_minmax(0,1fr)_auto]">
           <a
-            href="#inicio"
+            href="/"
             className="flex w-fit items-center focus-visible:outline-hidden focus-visible:underline"
           >
             <img
@@ -70,7 +70,7 @@ export function SiteNav() {
               {HEADER_LINKS.filter((link) => link.inline).map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={`/${link.href}`}
                     className="text-[0.8125rem] font-normal whitespace-nowrap opacity-80 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:underline"
                   >
                     {link.label}
@@ -115,7 +115,7 @@ export function SiteNav() {
               {HEADER_LINKS.map((link) => (
                 <li key={link.href} className="border-b border-border/70">
                   <a
-                    href={link.href}
+                    href={`/${link.href}`}
                     onClick={() => setMenuOpen(false)}
                     className="block py-4 text-base font-normal text-foreground"
                   >
