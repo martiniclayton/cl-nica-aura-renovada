@@ -8,7 +8,13 @@ import { useBooking } from "./booking";
 import { HEADER_LINKS } from "./content";
 import { PillButton } from "./pill-button";
 
-export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
+export function SiteNav({
+  forceSolid = false,
+  lightOverHero = false,
+}: {
+  forceSolid?: boolean;
+  lightOverHero?: boolean;
+}) {
   const { openBooking } = useBooking();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -47,7 +53,9 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
           "mx-auto w-full max-w-[1400px] rounded-b-2xl border transition-[background-color,border-color,box-shadow,color] duration-300 ease-calm",
           solid
             ? "border-border/70 bg-background/75 text-foreground shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)] backdrop-blur-md"
-            : "border-transparent bg-transparent text-primary-foreground",
+            : lightOverHero
+              ? "border-hero-ink/10 bg-white/75 text-hero-ink shadow-sm backdrop-blur-md"
+              : "border-transparent bg-transparent text-primary-foreground",
           menuOpen && "bg-background/95",
         )}
       >
@@ -61,7 +69,7 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
               alt={CLINIC.name}
               className={cn(
                 "h-8 w-auto max-w-[140px] transition-[filter] duration-300",
-                !solid && "brightness-0 invert",
+                !solid && !lightOverHero && "brightness-0 invert",
               )}
             />
           </a>

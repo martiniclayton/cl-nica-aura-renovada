@@ -37,7 +37,15 @@ describe("HeroSlideshow", () => {
     expect(
       screen.getByRole("heading", { name: "Beleza em equilíbrio, sem exageros." }),
     ).toBeVisible();
+    expect(
+      screen.getByRole("heading", { name: "Beleza em equilíbrio, sem exageros." }),
+    ).toHaveClass("text-hero-ink");
     expect(screen.getAllByRole("button", { name: /Mostrar slide/ })).toHaveLength(4);
+    expect(
+      screen.getByRole("button", { name: "Agendar avaliação para Harmonização Facial" }),
+    ).toHaveClass("bg-hero-accent");
+    expect(screen.getByLabelText("Escolher slide")).toHaveClass("bg-white/75");
+    expect(screen.getByTestId("hero-light-scrim")).toHaveClass("bg-scrim-hero");
     expect(screen.getByTestId("hero-slide-1")).toHaveAttribute("inert");
   });
 

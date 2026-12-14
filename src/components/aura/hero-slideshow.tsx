@@ -41,7 +41,7 @@ const SLIDES = [
     description: "Cuidado individualizado para favorecer contorno e firmeza do seu corpo.",
     treatment: "Corporal",
     image: "/media/hero-corporal.jpg",
-    alt: "Retrato corporal de mulher em pose natural sobre fundo escuro.",
+    alt: "Retrato corporal de mulher em pose natural sobre fundo bege.",
     position: "object-[72%_42%]",
   },
 ] as const;
@@ -172,17 +172,14 @@ export function HeroSlideshow() {
                 className="flex max-w-3xl flex-col items-start gap-4 px-6 pb-24 text-left sm:gap-5 sm:px-9 sm:pb-28"
               >
                 <span
-                  className={cn(
-                    "type-hero-services text-primary-foreground/85",
-                    generation > 0 && "hero-rise",
-                  )}
+                  className={cn("type-hero-services text-hero-ink", generation > 0 && "hero-rise")}
                   style={revealDelay(0)}
                 >
                   {slide.eyebrow}
                 </span>
                 <h1
                   className={cn(
-                    "type-display text-balance text-primary-foreground",
+                    "type-display text-balance text-hero-ink",
                     generation > 0 && "hero-rise",
                   )}
                   style={revealDelay(100)}
@@ -191,7 +188,7 @@ export function HeroSlideshow() {
                 </h1>
                 <p
                   className={cn(
-                    "type-small max-w-xl text-balance text-primary-foreground/85",
+                    "type-small max-w-xl text-balance text-hero-muted",
                     generation > 0 && "hero-rise",
                   )}
                   style={revealDelay(180)}
@@ -201,7 +198,10 @@ export function HeroSlideshow() {
                 <PillButton
                   variant="glass"
                   aria-label={`Agendar avaliação para ${slide.treatment}`}
-                  className={cn(generation > 0 && "hero-rise")}
+                  className={cn(
+                    "border-hero-accent bg-hero-accent text-primary-foreground shadow-sm hover:bg-hero-accent/90",
+                    generation > 0 && "hero-rise",
+                  )}
                   style={revealDelay(260)}
                   onClick={() => openWhatsApp(slide.treatment)}
                 >
@@ -213,11 +213,15 @@ export function HeroSlideshow() {
         );
       })}
 
-      <div aria-hidden="true" className="bg-scrim-hero pointer-events-none absolute inset-0 z-10" />
+      <div
+        data-testid="hero-light-scrim"
+        aria-hidden="true"
+        className="bg-scrim-hero pointer-events-none absolute inset-0 z-10"
+      />
 
       <div
         aria-label="Escolher slide"
-        className="absolute right-3 bottom-3 z-30 flex items-center gap-1 sm:right-5 sm:bottom-5"
+        className="absolute right-3 bottom-3 z-30 flex items-center gap-1 rounded-full border border-hero-ink/10 bg-white/75 p-1 shadow-sm backdrop-blur-md sm:right-5 sm:bottom-5"
       >
         {SLIDES.map((slide, index) => {
           const isActive = activeIndex === index;
@@ -228,13 +232,13 @@ export function HeroSlideshow() {
               aria-label={`Mostrar slide ${index + 1}: ${slide.eyebrow}`}
               aria-current={isActive ? "true" : undefined}
               onClick={() => setSlideState((current) => activateSlide(current, index))}
-              className="flex size-7 cursor-pointer items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:outline-hidden"
+              className="flex size-7 cursor-pointer items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-hero-ink focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-hidden"
             >
               <span
                 aria-hidden="true"
                 className={cn(
-                  "block rounded-full bg-primary-foreground/70 transition-[width,opacity] duration-300",
-                  isActive ? "h-1.5 w-5 opacity-100" : "size-1.5 opacity-70",
+                  "block rounded-full bg-hero-ink/55 transition-[width,opacity] duration-300",
+                  isActive ? "h-1.5 w-5 bg-hero-accent opacity-100" : "size-1.5 opacity-80",
                 )}
               />
             </button>

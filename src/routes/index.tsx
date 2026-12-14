@@ -59,7 +59,7 @@ function Index() {
 
   return (
     <BookingProvider>
-      <SiteNav />
+      <SiteNav lightOverHero />
       <main id="inicio">
         <Hero />
         <ProceduresStrip />
