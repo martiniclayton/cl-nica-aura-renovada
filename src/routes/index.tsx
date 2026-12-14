@@ -106,25 +106,26 @@ function BookButton({
 function Hero() {
   return (
     <section className="px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-center overflow-hidden rounded-[20px] sm:h-[calc(100svh-2.5rem)]">
+      <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-center overflow-hidden rounded-[20px] bg-background sm:h-[calc(100svh-2.5rem)]">
         <HeroVideo
-          src="/media/clinica-aura-hero.mp4"
-          poster="/media/clinica-aura-hero-poster.jpg"
+          src="/media/hero.mp4"
           label="Paciente recebendo procedimento facial em clínica de estética."
           className="hero-zoom object-[64%_42%]"
         />
         <div aria-hidden="true" className="bg-scrim-hero absolute inset-0 -z-10" />
 
         <div className="flex max-w-3xl flex-col items-center gap-7 px-6 pt-16 text-center sm:gap-8 sm:px-9">
-          <span
-            className="type-eyebrow hero-rise text-primary-foreground/85"
-            style={revealDelay(150)}
-          >
-            {CLINIC.name}
-          </span>
-          <h1 className="type-display hero-rise text-primary-foreground" style={revealDelay(300)}>
-            Naturalidade, cuidado e precisão em cada detalhe
-          </h1>
+          <div className="flex flex-col items-center gap-2">
+            <span
+              className="type-hero-services hero-rise text-primary-foreground/85"
+              style={revealDelay(150)}
+            >
+              HARMONIZAÇÃO · BIOESTIMULADORES · LASER · CORPORAL
+            </span>
+            <h1 className="type-display hero-rise text-primary-foreground" style={revealDelay(300)}>
+              Naturalidade, cuidado e precisão em cada detalhe
+            </h1>
+          </div>
           <BookButton className="hero-rise" style={revealDelay(450)} />
           <span
             className="hero-rise type-small text-primary-foreground/85"

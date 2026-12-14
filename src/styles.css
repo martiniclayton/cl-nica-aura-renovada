@@ -246,6 +246,15 @@
   text-transform: uppercase;
 }
 
+@utility type-hero-services {
+  font-size: clamp(0.4375rem, 2.1vw, 0.6875rem);
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: clamp(0.04em, 0.26vw, 0.14em);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 @utility bg-scrim-hero {
   background-image: var(--scrim-hero);
 }
