@@ -71,6 +71,27 @@ describe("HeroSlideshow", () => {
     expect(screen.getByTestId("hero-slide-2")).toHaveAttribute("data-active", "true");
   });
 
+  it("keeps the outgoing slide mounted with its zoom while the next slide enters", () => {
+    mockReducedMotion(false);
+    render(<HeroSlideshow />);
+
+    const outgoingImage = screen.getByAltText(
+      "Retrato de mulher com expressão serena e pele iluminada.",
+    );
+    expect(outgoingImage).toHaveClass("hero-zoom");
+
+    fireEvent.click(screen.getByRole("button", { name: "Mostrar slide 2: BIOESTIMULADORES" }));
+
+    expect(screen.getByTestId("hero-slide-0")).toHaveAttribute("data-active", "false");
+    expect(screen.getByAltText("Retrato de mulher com expressão serena e pele iluminada.")).toBe(
+      outgoingImage,
+    );
+    expect(outgoingImage).toHaveClass("hero-zoom");
+    expect(
+      screen.getByAltText("Retrato de mulher madura com pele natural e expressão serena."),
+    ).toHaveClass("hero-zoom");
+  });
+
   it("opens WhatsApp with the active service prefilled", () => {
     mockReducedMotion(false);
     const open = vi.spyOn(window, "open").mockImplementation(() => null);

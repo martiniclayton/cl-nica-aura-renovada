@@ -46,8 +46,29 @@ const SLIDES = [
   },
 ] as const;
 
+type SlideState = {
+  activeIndex: number;
+  generations: Record<number, number>;
+};
+
+function activateSlide(state: SlideState, index: number): SlideState {
+  if (state.activeIndex === index) return state;
+
+  return {
+    activeIndex: index,
+    generations: {
+      ...state.generations,
+      [index]: (state.generations[index] ?? 0) + 1,
+    },
+  };
+}
+
 export function HeroSlideshow() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [slideState, setSlideState] = useState<SlideState>(() => ({
+    activeIndex: 0,
+    generations: Object.fromEntries(SLIDES.map((_, index) => [index, index === 0 ? 1 : 0])),
+  }));
+  const { activeIndex } = slideState;
   const [reducedMotion, setReducedMotion] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -66,7 +87,7 @@ export function HeroSlideshow() {
     if (reducedMotion || hovered || focused || interacting) return;
 
     const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % SLIDES.length);
+      setSlideState((current) => activateSlide(current, (current.activeIndex + 1) % SLIDES.length));
     }, SLIDE_DURATION_MS);
 
     return () => window.clearInterval(timer);
@@ -117,6 +138,7 @@ export function HeroSlideshow() {
     >
       {SLIDES.map((slide, index) => {
         const isActive = activeIndex === index;
+        const generation = slideState.generations[index] ?? 0;
 
         return (
           <div
@@ -126,53 +148,61 @@ export function HeroSlideshow() {
             aria-hidden={isActive ? undefined : true}
             inert={isActive ? undefined : true}
             className={cn(
-              "absolute inset-0 transition-opacity duration-1000 ease-calm",
+              "absolute inset-0 transition-opacity duration-[1200ms] ease-calm",
               isActive ? "opacity-100" : "pointer-events-none opacity-0",
             )}
           >
             <img
+              key={`${slide.treatment}-${generation}`}
               src={slide.image}
               alt={slide.alt}
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "low"}
               draggable={false}
-              className={cn("absolute inset-0 size-full object-cover", slide.position)}
+              className={cn(
+                "absolute inset-0 size-full object-cover",
+                slide.position,
+                generation > 0 && "hero-zoom",
+              )}
             />
 
             <div className="absolute inset-0 z-20 flex items-end">
-              <div className="flex max-w-3xl flex-col items-start gap-4 px-6 pb-24 text-left sm:gap-5 sm:px-9 sm:pb-28">
+              <div
+                key={`${slide.treatment}-content-${generation}`}
+                className="flex max-w-3xl flex-col items-start gap-4 px-6 pb-24 text-left sm:gap-5 sm:px-9 sm:pb-28"
+              >
                 <span
                   className={cn(
                     "type-hero-services text-primary-foreground/85",
-                    isActive && "hero-rise",
+                    generation > 0 && "hero-rise",
                   )}
-                  style={revealDelay(150)}
+                  style={revealDelay(0)}
                 >
                   {slide.eyebrow}
                 </span>
                 <h1
                   className={cn(
                     "type-display text-balance text-primary-foreground",
-                    isActive && "hero-rise",
+                    generation > 0 && "hero-rise",
                   )}
-                  style={revealDelay(300)}
+                  style={revealDelay(100)}
                 >
                   {slide.title}
                 </h1>
                 <p
                   className={cn(
                     "type-small max-w-xl text-balance text-primary-foreground/85",
-                    isActive && "hero-rise",
+                    generation > 0 && "hero-rise",
                   )}
-                  style={revealDelay(375)}
+                  style={revealDelay(180)}
                 >
                   {slide.description}
                 </p>
                 <PillButton
                   variant="glass"
                   aria-label={`Agendar avaliação para ${slide.treatment}`}
-                  className={cn(isActive && "hero-rise")}
-                  style={revealDelay(450)}
+                  className={cn(generation > 0 && "hero-rise")}
+                  style={revealDelay(260)}
                   onClick={() => openWhatsApp(slide.treatment)}
                 >
                   Agendar avaliação
@@ -197,7 +227,7 @@ export function HeroSlideshow() {
               type="button"
               aria-label={`Mostrar slide ${index + 1}: ${slide.eyebrow}`}
               aria-current={isActive ? "true" : undefined}
-              onClick={() => setActiveIndex(index)}
+              onClick={() => setSlideState((current) => activateSlide(current, index))}
               className="flex size-7 cursor-pointer items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:outline-hidden"
             >
               <span
