@@ -108,9 +108,9 @@ function Hero() {
     <section className="px-3 pt-3 sm:px-5 sm:pt-5">
       <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-center overflow-hidden rounded-[20px] sm:h-[calc(100svh-2.5rem)]">
         <HeroVideo
-          src="/media/clinica-aura-hero.mp4"
-          poster="/media/clinica-aura-hero-poster.jpg"
-          label="Paciente recebendo procedimento facial em clínica de estética."
+          src="/media/hero-woman-smiling-studio.mp4"
+          poster="/media/hero-woman-smiling-studio-poster.jpg"
+          label="Mulher sorrindo em um ambiente de estúdio."
           className="hero-zoom object-[64%_42%]"
         />
         <div aria-hidden="true" className="bg-scrim-hero absolute inset-0 -z-10" />

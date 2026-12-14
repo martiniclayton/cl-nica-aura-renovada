@@ -21,15 +21,24 @@ export function HeroVideo({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    const revealVideo = () => setVideoReady(true);
+
+    video.addEventListener("loadeddata", revealVideo);
+    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) revealVideo();
     video.muted = true;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return () => video.removeEventListener("loadeddata", revealVideo);
+    }
     video.play().catch(() => {
       // Autoplay blocked: the poster stays and the button starts playback.
     });
+
+    return () => video.removeEventListener("loadeddata", revealVideo);
   }, []);
 
   const toggle = () => {
@@ -44,6 +53,13 @@ export function HeroVideo({
 
   return (
     <>
+      <img
+        src={poster}
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        className={cn("absolute inset-0 -z-20 size-full object-cover", className)}
+      />
       <video
         ref={videoRef}
         data-testid="hero-video"
@@ -56,7 +72,11 @@ export function HeroVideo({
         aria-label={label}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        className={cn("absolute inset-0 -z-20 size-full object-cover", className)}
+        className={cn(
+          "absolute inset-0 -z-20 size-full object-cover transition-opacity duration-300",
+          videoReady ? "opacity-100" : "opacity-0",
+          className,
+        )}
       />
       <button
         type="button"
