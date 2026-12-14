@@ -34,14 +34,14 @@ export type BookingRequest = {
 };
 
 export function buildWhatsAppUrl(request: BookingRequest) {
-  const lines = [
-    `Olá! Gostaria de agendar uma avaliação na ${CLINIC.name}.`,
-    "",
-    `Nome: ${request.name}`,
-    `Telefone: ${request.phone}`,
-    `Interesse: ${request.treatment}`,
-    `Período preferido: ${request.period}`,
-  ];
+  const lines = [`Olá! Gostaria de agendar uma avaliação na ${CLINIC.name}.`];
+  if (request.name) lines.push("", `Nome: ${request.name}`);
+  if (request.phone) lines.push(`Telefone: ${request.phone}`);
+  if (request.treatment) {
+    if (!request.name) lines.push("");
+    lines.push(`Interesse: ${request.treatment}`);
+  }
+  if (request.period) lines.push(`Período preferido: ${request.period}`);
   if (request.notes) lines.push(`Observações: ${request.notes}`);
   return `https://wa.me/${CLINIC.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
