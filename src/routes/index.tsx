@@ -109,6 +109,7 @@ function Hero() {
       <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-center overflow-hidden rounded-[20px] bg-background sm:h-[calc(100svh-2.5rem)]">
         <HeroVideo
           src="/media/hero.mp4"
+          poster="/media/hero-poster.jpg"
           label="Paciente recebendo procedimento facial em clínica de estética."
           className="hero-zoom object-[64%_42%]"
         />

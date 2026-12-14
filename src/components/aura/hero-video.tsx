@@ -10,10 +10,12 @@ import { cn } from "@/lib/utils";
  */
 export function HeroVideo({
   src,
+  poster,
   label,
   className,
 }: {
   src: string;
+  poster: string;
   label: string;
   className?: string;
 }) {
@@ -50,10 +52,21 @@ export function HeroVideo({
 
   return (
     <>
+      <img
+        data-testid="hero-poster"
+        src={poster}
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        fetchPriority="high"
+        draggable={false}
+        className="absolute inset-0 -z-20 size-full object-cover"
+      />
       <video
         ref={videoRef}
         data-testid="hero-video"
         src={src}
+        poster={poster}
         muted
         loop
         playsInline

@@ -8,14 +8,18 @@ describe("HeroVideo", () => {
     vi.restoreAllMocks();
   });
 
-  it("keeps the solid background visible until the video frame is available", () => {
+  it("shows the poster immediately until the video frame is available", () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
 
-    const { container } = render(<HeroVideo src="/media/hero.mp4" label="Vídeo do hero" />);
+    render(
+      <HeroVideo src="/media/hero.mp4" poster="/media/hero-poster.jpg" label="Vídeo do hero" />,
+    );
+    const poster = screen.getByTestId("hero-poster");
     const video = screen.getByTestId("hero-video");
 
-    expect(container.querySelector("img")).not.toBeInTheDocument();
-    expect(video).not.toHaveAttribute("poster");
+    expect(poster).toBeVisible();
+    expect(poster).toHaveAttribute("src", "/media/hero-poster.jpg");
+    expect(video).toHaveAttribute("poster", "/media/hero-poster.jpg");
     expect(video).toHaveProperty("muted", true);
     expect(video).toHaveAttribute("loop");
     expect(video).toHaveAttribute("playsinline");
@@ -35,7 +39,9 @@ describe("HeroVideo", () => {
       HTMLMediaElement.HAVE_CURRENT_DATA,
     );
 
-    render(<HeroVideo src="/media/hero.mp4" label="Vídeo do hero" />);
+    render(
+      <HeroVideo src="/media/hero.mp4" poster="/media/hero-poster.jpg" label="Vídeo do hero" />,
+    );
 
     expect(screen.getByTestId("hero-video")).toHaveClass("opacity-100");
   });
