@@ -119,18 +119,18 @@ function Hero() {
           <div className="flex flex-col items-center gap-2">
             <span
               className="type-hero-services hero-rise text-primary-foreground/85"
-              style={revealDelay(150)}
+              style={revealDelay(160)}
             >
               HARMONIZAÇÃO · BIOESTIMULADORES · LASER · CORPORAL
             </span>
-            <h1 className="type-display hero-rise text-primary-foreground" style={revealDelay(300)}>
+            <h1 className="type-display hero-rise text-primary-foreground" style={revealDelay(320)}>
               Naturalidade, cuidado e precisão em cada detalhe
             </h1>
           </div>
-          <BookButton className="hero-rise" style={revealDelay(450)} />
+          <BookButton className="hero-rise" style={revealDelay(480)} />
           <span
             className="hero-rise type-small text-primary-foreground/85"
-            style={revealDelay(525)}
+            style={revealDelay(560)}
           >
             {CLINIC.avaliacaoTexto}
           </span>
@@ -180,7 +180,7 @@ function Results() {
           e objetivos. Arraste a alça central para comparar o antes e o depois.
         </SectionHeading>
 
-        <div className="reveal flex flex-col gap-4 lg:col-span-7" style={revealDelay(120)}>
+        <div className="reveal flex flex-col gap-4 lg:col-span-7" style={revealDelay(80)}>
           <BeforeAfter
             beforeSrc="/media/resultado-antes.jpg"
             afterSrc="/media/resultado-depois.jpg"
@@ -226,7 +226,7 @@ function Gallery() {
               <figure
                 key={`${photo.src}-${index}`}
                 className="reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden bg-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"
-                style={revealDelay(Math.min(index, 4) * 90)}
+                style={revealDelay(Math.min(index, 4) * 80)}
               >
                 <img
                   src={photo.src}
@@ -267,7 +267,7 @@ function HowItWorks() {
             <li
               key={step.title}
               className="reveal flex flex-col gap-3 border-t border-border py-7 md:py-8"
-              style={revealDelay(index * 140)}
+              style={revealDelay(index * 80)}
             >
               <span className="type-eyebrow text-muted-foreground">
                 {String(index + 1).padStart(2, "0")}
@@ -319,11 +319,11 @@ function Faq() {
           collapsible
           defaultValue={FAQS[0].question}
           className="reveal border-t border-border lg:col-span-7"
-          style={revealDelay(120)}
+          style={revealDelay(80)}
         >
           {FAQS.map((item) => (
             <AccordionItem key={item.question} value={item.question} className="border-border">
-              <AccordionTrigger className="type-title gap-6 py-6 text-foreground hover:no-underline [&>svg]:size-5 [&>svg]:duration-300">
+              <AccordionTrigger className="type-title gap-6 py-6 text-foreground [&>svg]:size-5">
                 {item.question}
               </AccordionTrigger>
               <AccordionContent className="type-body max-w-2xl pr-10 pb-7 text-muted-foreground">
