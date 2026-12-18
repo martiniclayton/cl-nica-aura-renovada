@@ -282,7 +282,7 @@
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(24px);
   }
 }
 
@@ -318,15 +318,25 @@
   .reveal-mask[data-reveal="hidden"],
   .reveal-group[data-reveal="hidden"] .reveal-mask {
     opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .reveal-auto[data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .reveal-auto[data-reveal="in"] {
+    animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
   }
 
   .reveal[data-reveal="in"] {
-    animation: reveal-up 0.85s var(--ease-calm) var(--reveal-delay, 0ms) backwards;
+    animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
   }
 
   .reveal-mask[data-reveal="in"],
   .reveal-group[data-reveal="in"] .reveal-mask {
-    animation: reveal-mask 1s var(--ease-calm) var(--reveal-delay, 0ms) backwards;
+    animation: reveal-mask 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
   }
 }
 
