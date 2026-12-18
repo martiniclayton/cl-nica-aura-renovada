@@ -31,7 +31,7 @@
 
 @theme inline {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -111,11 +111,8 @@
   --sidebar-ring: oklch(0.22 0.003 197);
 
   /* Photo overlays: keep text legible over imagery */
-  --scrim-hero: radial-gradient(
-      ellipse 70% 60% at 50% 52%,
-      oklch(0 0 0 / 0.56) 0%,
-      oklch(0 0 0 / 0.36) 100%
-    ),
+  --scrim-hero:
+    radial-gradient(ellipse 70% 60% at 50% 52%, oklch(0 0 0 / 0.56) 0%, oklch(0 0 0 / 0.36) 100%),
     linear-gradient(to bottom, oklch(0 0 0 / 0.4) 0%, oklch(0 0 0 / 0) 28%);
   --scrim-soft: linear-gradient(to top, oklch(0 0 0 / 0.62), oklch(0 0 0 / 0.34));
   /* For bright, near-white photos under white text */
@@ -129,7 +126,7 @@
   );
   /* Review stars */
   --rating: oklch(0.79 0.16 82);
-  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dark {
@@ -272,25 +269,34 @@
 }
 
 /*
- * Motion: calm, editorial. One easing (--ease-calm), 0.6s to 1.1s, transform /
- * opacity / clip-path only, everything off under prefers-reduced-motion.
- * Keyframes leave `to` out where possible so the element's own hover styles
- * keep working once the animation has ended.
+ * Motion premium Aura: uma única curva (--ease-calm =
+ * cubic-bezier(0.16, 1, 0.3, 1)), stagger de 80ms (revealDelay em
+ * reveal.tsx), animando só transform/opacity. Exceções deliberadas: a
+ * header transiciona fundo/borda/sombra e as laterais (top/left/right)
+ * ao fixar, e o FAQ anima a altura do Radix (--radix-accordion-content-
+ * height) junto com opacity. Hover só existe em aparelhos com hover +
+ * ponteiro fino (o variant hover: do Tailwind v4 já é guardado assim;
+ * as utilities abaixo repetem a guarda), então nada fica "preso" no
+ * mobile. prefers-reduced-motion desliga tudo no fim deste arquivo.
  */
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(20px);
   }
 }
 
 @keyframes reveal-mask {
   from {
-    clip-path: inset(100% 0 0 0);
-    transform: translateY(18px);
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
   }
-  to {
-    clip-path: inset(0);
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
   }
 }
 
@@ -304,38 +310,79 @@
  * Scroll reveal, once per element: reveal.tsx sets data-reveal="hidden" on
  * elements below the fold and "in" when they enter the viewport. Without the
  * attribute (no script, reduced motion) the content is simply visible.
+ * Fill "backwards" (not "both") so the finished animation never blocks a
+ * card/button hover transform on the same element.
  */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal[data-reveal="hidden"] {
+  .reveal[data-reveal="hidden"],
+  .reveal-mask[data-reveal="hidden"],
+  .reveal-group[data-reveal="hidden"] .reveal-mask {
     opacity: 0;
   }
 
-  .reveal-mask[data-reveal="hidden"],
-  .reveal-group[data-reveal="hidden"] .reveal-mask {
-    clip-path: inset(100% 0 0 0);
-  }
-
   .reveal[data-reveal="in"] {
-    animation: reveal-up 0.9s var(--ease-calm) var(--reveal-delay, 0ms) both;
+    animation: reveal-up 0.85s var(--ease-calm) var(--reveal-delay, 0ms) backwards;
   }
 
   .reveal-mask[data-reveal="in"],
   .reveal-group[data-reveal="in"] .reveal-mask {
-    animation: reveal-mask 1.1s var(--ease-calm) var(--reveal-delay, 0ms) both;
+    animation: reveal-mask 1s var(--ease-calm) var(--reveal-delay, 0ms) backwards;
   }
 }
 
-/* Hero entrance: staggered fade up, delay through --reveal-delay */
+/* Hero entrance: fade + rise + leve scale, stagger via --reveal-delay */
 @utility hero-rise {
   @media (prefers-reduced-motion: no-preference) {
-    animation: reveal-up 1s var(--ease-calm) var(--reveal-delay, 0ms) both;
+    animation: hero-rise 1s var(--ease-calm) var(--reveal-delay, 0ms) backwards;
   }
 }
 
-/* Hero background settles from a slight zoom */
+/* Hero background (poster e vídeo, em sincronia) assenta de um leve zoom */
 @utility hero-zoom {
   @media (prefers-reduced-motion: no-preference) {
-    animation: hero-zoom 2.5s var(--ease-calm) both;
+    animation: hero-zoom 2.8s var(--ease-calm) backwards;
+  }
+}
+
+/* Card: sobe 4px com sombra suave no hover (só ponteiro fino) */
+@utility card-lift {
+  transition:
+    transform 0.5s var(--ease-calm),
+    box-shadow 0.5s var(--ease-calm);
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.35);
+    }
+  }
+}
+
+/* Link com sublinhado que cresce da esquerda (scaleX, sem layout) */
+@utility link-underline {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -0.25rem;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-calm);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &:focus-visible::after {
+    transform: scaleX(1);
   }
 }
 
@@ -350,5 +397,57 @@
   @media (prefers-reduced-motion: no-preference) {
     animation: marquee 40s linear infinite;
     will-change: transform;
+  }
+}
+
+/* FAQ (Radix accordion): altura + fade na mesma curva premium */
+@keyframes faq-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes faq-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  .animate-faq-down {
+    animation: faq-down 0.5s var(--ease-calm);
+  }
+
+  .animate-faq-up {
+    animation: faq-up 0.4s var(--ease-calm);
+  }
+}
+
+/*
+ * Reduced motion: desliga animações/transições do site inteiro (reveal,
+ * hero, marquee, parallax via JS, hovers, FAQ, menu). Duração ~0 em vez
+ * de "none" para componentes que esperam animationend (Radix) seguirem
+ * funcionando; o estado final é sempre o conteúdo visível.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
