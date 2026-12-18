@@ -60,7 +60,7 @@ export function HeroVideo({
         loading="eager"
         fetchPriority="high"
         draggable={false}
-        className="absolute inset-0 -z-20 size-full object-cover"
+        className="hero-zoom absolute inset-0 -z-20 size-full object-cover"
       />
       <video
         ref={videoRef}
@@ -75,7 +75,7 @@ export function HeroVideo({
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         className={cn(
-          "absolute inset-0 -z-20 size-full object-cover transition-opacity duration-300",
+          "absolute inset-0 -z-20 size-full object-cover transition-opacity duration-700 ease-calm",
           videoReady ? "opacity-100" : "opacity-0",
           className,
         )}
@@ -84,7 +84,7 @@ export function HeroVideo({
         type="button"
         onClick={toggle}
         aria-label={playing ? "Pausar vídeo" : "Reproduzir vídeo"}
-        className="absolute right-3 bottom-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-card/85 text-foreground backdrop-blur-md transition-colors duration-200 hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden sm:right-5 sm:bottom-5"
+        className="absolute right-3 bottom-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-card/85 text-foreground backdrop-blur-md transition-[background-color,transform] duration-300 ease-calm hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden motion-safe:active:scale-95 sm:right-5 sm:bottom-5"
       >
         {playing ? (
           <Pause className="size-3.5" strokeWidth={1.5} aria-hidden="true" />

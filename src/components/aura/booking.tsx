@@ -118,7 +118,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
                   href={sentUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-input px-7 text-sm font-medium transition-colors duration-200 hover:border-foreground"
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-input px-7 text-sm font-medium transition-[border-color,transform] duration-300 ease-calm hover:border-foreground motion-safe:active:scale-[0.98]"
                 >
                   Abrir WhatsApp novamente
                 </a>
@@ -212,7 +212,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
                         aria-pressed={period === option}
                         onClick={() => setPeriod(option)}
                         className={cn(
-                          "h-10 cursor-pointer rounded-full border px-5 text-sm font-medium transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                          "h-10 cursor-pointer rounded-full border px-5 text-sm font-medium transition-[border-color,color,transform] duration-300 ease-calm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-safe:active:scale-[0.97]",
                           period === option
                             ? "border-primary bg-primary text-primary-foreground"
                             : "border-input text-muted-foreground hover:border-foreground hover:text-foreground",

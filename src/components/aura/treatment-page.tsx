@@ -30,12 +30,12 @@ function EvaluationCondition() {
 
 function TreatmentCard({ treatment }: { treatment: Treatment }) {
   return (
-    <article className="group relative isolate flex aspect-[4/5] min-h-[360px] flex-col justify-end overflow-hidden rounded-[20px] bg-muted">
+    <article className="card-lift group relative isolate flex aspect-[4/5] min-h-[360px] flex-col justify-end overflow-hidden rounded-[20px] bg-muted">
       <img
         src={treatment.image}
         alt={treatment.imageAlt}
         loading="lazy"
-        className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-calm group-hover:scale-[1.04]"
       />
       <div aria-hidden="true" className="bg-scrim-card absolute inset-0 -z-10" />
       <div className="flex flex-col gap-2 p-6 text-primary-foreground">
@@ -52,7 +52,11 @@ function TreatmentCard({ treatment }: { treatment: Treatment }) {
           className={pillButtonVariants({ variant: "glass" }) + " mt-3 h-11 self-start px-5"}
         >
           Saiba mais
-          <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden="true" />
+          <ArrowRight
+            className="size-4 transition-transform duration-300 ease-calm group-hover:translate-x-1"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
         </Link>
       </div>
     </article>
@@ -76,29 +80,44 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
               alt={treatment.imageAlt}
               width={1200}
               height={900}
-              className="absolute inset-0 -z-20 size-full object-cover"
+              className="hero-zoom absolute inset-0 -z-20 size-full object-cover"
             />
             <div aria-hidden="true" className="bg-scrim-strong absolute inset-0 -z-10" />
             <div className="flex w-full flex-col gap-6 px-6 py-14 text-primary-foreground sm:px-10 sm:py-16 md:px-16">
               <Link
                 to="/"
                 hash="procedimentos"
-                className="type-small flex w-fit items-center gap-2 text-primary-foreground/85 hover:text-primary-foreground"
+                className="link-underline hero-rise type-small flex w-fit items-center gap-2 text-primary-foreground/85 transition-colors duration-300 ease-calm hover:text-primary-foreground focus-visible:outline-hidden"
+                style={revealDelay(80)}
               >
                 <ArrowLeft className="size-4" aria-hidden="true" />
                 Voltar aos tratamentos
               </Link>
               <div className="max-w-3xl">
                 {treatment.protocol ? (
-                  <span className="type-eyebrow inline-flex rounded-full border border-primary-foreground/30 px-4 py-2 text-primary-foreground/85">
+                  <span
+                    className="type-eyebrow hero-rise inline-flex rounded-full border border-primary-foreground/30 px-4 py-2 text-primary-foreground/85"
+                    style={revealDelay(160)}
+                  >
                     {treatment.protocol}
                   </span>
                 ) : null}
-                <h1 className="type-display mt-5 text-primary-foreground">{treatment.title}</h1>
-                <p className="type-body mt-5 max-w-2xl text-primary-foreground/85">
+                <h1
+                  className="type-display hero-rise mt-5 text-primary-foreground"
+                  style={revealDelay(240)}
+                >
+                  {treatment.title}
+                </h1>
+                <p
+                  className="type-body hero-rise mt-5 max-w-2xl text-primary-foreground/85"
+                  style={revealDelay(320)}
+                >
                   {treatment.shortPhrase}
                 </p>
-                <div className="mt-7 flex flex-col items-start gap-3">
+                <div
+                  className="hero-rise mt-7 flex flex-col items-start gap-3"
+                  style={revealDelay(400)}
+                >
                   <PillButton
                     variant="glass"
                     onClick={() => openBooking(treatment.title)}
@@ -124,7 +143,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
             >
               Uma visão geral do cuidado, para você chegar à avaliação com mais clareza.
             </SectionHeading>
-            <div className="reveal flex flex-col gap-5 lg:col-span-7" style={revealDelay(120)}>
+            <div className="reveal flex flex-col gap-5 lg:col-span-7" style={revealDelay(80)}>
               {treatment.whatIs.map((paragraph) => (
                 <p key={paragraph} className="type-body text-muted-foreground">
                   {paragraph}
@@ -144,7 +163,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
               Imagens ilustrativas. Os resultados variam conforme a avaliação e o acompanhamento
               individual, sem promessa de resultado idêntico.
             </SectionHeading>
-            <div className="reveal lg:col-span-7" style={revealDelay(120)}>
+            <div className="reveal lg:col-span-7" style={revealDelay(80)}>
               <BeforeAfter {...(treatment.comparison ?? GENERIC_COMPARISON)} />
             </div>
           </div>
@@ -169,7 +188,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
               </ul>
             </div>
             {treatment.contraindications ? (
-              <div className="reveal lg:col-span-7" style={revealDelay(120)}>
+              <div className="reveal lg:col-span-7" style={revealDelay(80)}>
                 <SectionHeading
                   eyebrow="Quando pode não ser indicado"
                   title="Informe sua saúde na avaliação"
@@ -202,7 +221,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
                 <li
                   key={step.title}
                   className="reveal rounded-[20px] border border-border p-6"
-                  style={revealDelay(index * 90)}
+                  style={revealDelay(index * 80)}
                 >
                   <span className="type-eyebrow text-muted-foreground">
                     {String(index + 1).padStart(2, "0")}
@@ -232,10 +251,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
                 </div>
               </dl>
             </div>
-            <div
-              className="reveal grid gap-4 sm:grid-cols-2 lg:col-span-7"
-              style={revealDelay(120)}
-            >
+            <div className="reveal grid gap-4 sm:grid-cols-2 lg:col-span-7" style={revealDelay(80)}>
               <div className="rounded-[20px] border border-border p-6">
                 <h3 className="type-title">Cuidados antes</h3>
                 <ul className="mt-5 flex flex-col gap-3">
@@ -318,7 +334,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
               collapsible
               defaultValue={treatment.faqs[0]?.question}
               className="reveal border-t border-border lg:col-span-7"
-              style={revealDelay(120)}
+              style={revealDelay(80)}
             >
               {treatment.faqs.map((item) => (
                 <AccordionItem key={item.question} value={item.question}>

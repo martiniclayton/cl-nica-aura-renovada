@@ -78,13 +78,13 @@ export function ClinicTour() {
               <li
                 key={photo.src}
                 className="reveal-mask shrink-0 basis-[84%] snap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"
-                style={revealDelay(Math.min(index, 3) * 90)}
+                style={revealDelay(Math.min(index, 3) * 80)}
               >
                 <button
                   type="button"
                   onClick={() => setLightbox(index)}
                   aria-label={`Ampliar foto: ${photo.caption}`}
-                  className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-[20px] bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="card-lift group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-[20px] bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <img
                     src={photo.src}
@@ -92,7 +92,7 @@ export function ClinicTour() {
                     loading="lazy"
                     width={1600}
                     height={1200}
-                    className="size-full object-cover transition-transform duration-700 ease-calm group-hover:scale-[1.03]"
+                    className="size-full object-cover transition-transform duration-700 ease-calm group-hover:scale-[1.04]"
                   />
                   <span className="absolute bottom-4 left-4 inline-flex h-8 items-center rounded-full bg-card/90 px-4 text-[0.8125rem] font-medium text-foreground shadow-sm backdrop-blur-md">
                     {photo.caption}

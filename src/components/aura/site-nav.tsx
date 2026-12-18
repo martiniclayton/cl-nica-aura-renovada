@@ -38,13 +38,14 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
     <header
       data-solid={solid}
       className={cn(
-        "fixed z-40 transition-[top,left,right] duration-300 ease-calm",
+        "fixed z-40 transition-[top,left,right] duration-500 ease-calm",
         floating ? "inset-x-0 top-0" : "inset-x-3 top-3 sm:inset-x-5 sm:top-5",
       )}
     >
       <div
         className={cn(
-          "mx-auto w-full max-w-[1400px] rounded-b-2xl border transition-[background-color,border-color,box-shadow,color] duration-300 ease-calm",
+          "mx-auto w-full max-w-[1400px] border transition-[background-color,border-color,border-radius,box-shadow,color] duration-500 ease-calm",
+          floating ? "rounded-b-2xl" : "rounded-2xl",
           solid
             ? "border-border/70 bg-background/75 text-foreground shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)] backdrop-blur-md"
             : "border-transparent bg-transparent text-primary-foreground",
@@ -60,7 +61,7 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
               src="/media/aura-logo.svg"
               alt={CLINIC.name}
               className={cn(
-                "h-8 w-auto max-w-[140px] transition-[filter] duration-300",
+                "h-8 w-auto max-w-[140px] transition-[filter] duration-500 ease-calm",
                 !solid && "brightness-0 invert",
               )}
             />
@@ -72,7 +73,7 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
                 <li key={link.href}>
                   <a
                     href={`/${link.href}`}
-                    className="text-[0.8125rem] font-normal whitespace-nowrap opacity-80 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:underline"
+                    className="link-underline text-[0.8125rem] font-normal whitespace-nowrap opacity-80 transition-opacity duration-300 ease-calm hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-hidden"
                   >
                     {link.label}
                   </a>
@@ -84,7 +85,7 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
           <div className="flex items-center justify-end gap-2">
             <PillButton
               variant="glass"
-              className="hidden h-10 px-5 sm:inline-flex"
+              className="hidden h-10 px-5 lg:inline-flex"
               onClick={() => openBooking()}
             >
               Agendar avaliação
@@ -95,7 +96,7 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
               aria-controls="menu-mobile"
               aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
               onClick={() => setMenuOpen((value) => !value)}
-              className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 hover:bg-current/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current xl:hidden"
+              className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,transform] duration-300 ease-calm hover:bg-current/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current motion-safe:active:scale-95 xl:hidden"
             >
               {menuOpen ? (
                 <X className="size-5" strokeWidth={1.5} aria-hidden="true" />
@@ -118,7 +119,7 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
                   <a
                     href={`/${link.href}`}
                     onClick={() => setMenuOpen(false)}
-                    className="block py-4 text-base font-normal text-foreground"
+                    className="block py-4 text-base font-normal text-foreground transition-transform duration-300 ease-calm motion-safe:hover:translate-x-1 focus-visible:outline-hidden focus-visible:underline"
                   >
                     {link.label}
                   </a>
@@ -127,7 +128,7 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
             </ul>
             <PillButton
               variant="glass"
-              className="mt-5 w-full sm:hidden"
+              className="mt-5 w-full lg:hidden"
               onClick={() => {
                 setMenuOpen(false);
                 openBooking();

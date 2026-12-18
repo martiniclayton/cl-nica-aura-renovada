@@ -21,8 +21,7 @@ function Row({ icon, title, children }: { icon: ReactNode; title: string; childr
   );
 }
 
-const LINK =
-  "underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-hidden";
+const LINK = "link-underline w-fit focus-visible:outline-hidden";
 
 /** Address, hours and contact next to an embedded Google map. */
 export function Location() {

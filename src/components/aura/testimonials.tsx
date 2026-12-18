@@ -50,7 +50,7 @@ export function Testimonials() {
         </div>
 
         <div className="mt-10 grid gap-4 md:mt-14 lg:grid-cols-12 lg:gap-5">
-          <article className="reveal flex flex-col justify-between gap-10 rounded-[20px] border border-border bg-background p-7 text-foreground sm:p-10 lg:col-span-7">
+          <article className="reveal card-lift flex flex-col justify-between gap-10 rounded-[20px] border border-border bg-background p-7 text-foreground sm:p-10 lg:col-span-7">
             <div className="flex flex-col gap-7">
               <div className="flex items-center justify-between gap-4">
                 <Stars />
@@ -69,8 +69,8 @@ export function Testimonials() {
             {others.map((item, index) => (
               <article
                 key={item.name}
-                className="reveal flex flex-1 flex-col justify-between gap-8 rounded-[20px] border border-border bg-background p-7 sm:p-8"
-                style={revealDelay((index + 1) * 120)}
+                className="reveal card-lift flex flex-1 flex-col justify-between gap-8 rounded-[20px] border border-border bg-background p-7 sm:p-8"
+                style={revealDelay((index + 1) * 80)}
               >
                 <div className="flex flex-col gap-5">
                   <div className="flex items-center justify-between gap-4">

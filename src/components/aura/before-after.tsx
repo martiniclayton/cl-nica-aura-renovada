@@ -128,7 +128,7 @@ export function BeforeAfter({
           aria-valuenow={Math.round(position)}
           aria-valuetext={`${Math.round(position)}% da imagem mostra o antes`}
           onKeyDown={onKeyDown}
-          className={`absolute top-1/2 left-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-card text-foreground shadow-lg transition-transform duration-200 ease-calm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${dragging ? "scale-110" : "hover:scale-105"}`}
+          className={`absolute top-1/2 left-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-card text-foreground shadow-lg transition-transform duration-300 ease-calm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${dragging ? "scale-110" : "hover:scale-105"}`}
         >
           <ChevronsLeftRight className="size-5" strokeWidth={1.5} aria-hidden="true" />
         </div>

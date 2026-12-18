@@ -55,7 +55,7 @@ export function Specialties() {
                 aria-pressed={active === filter.value}
                 onClick={() => select(filter.value)}
                 className={cn(
-                  "h-10 cursor-pointer rounded-full px-5 text-sm font-medium transition-colors duration-200 ease-calm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                  "h-10 cursor-pointer rounded-full px-5 text-sm font-medium transition-[background-color,color,transform] duration-300 ease-calm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-safe:active:scale-[0.97]",
                   active === filter.value
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground",
@@ -80,9 +80,9 @@ export function Specialties() {
               {/* Scroll reveal on the <li>; this wrapper replays when the filter changes */}
               <div
                 className="animate-in fade-in-0 slide-in-from-bottom-3 min-w-0 w-full max-w-full fill-mode-both duration-700 ease-calm"
-                style={{ animationDelay: `${index * 60}ms` }}
+                style={{ animationDelay: `${Math.min(index, 5) * 80}ms` }}
               >
-                <article className="group relative isolate flex aspect-[4/5] min-h-[440px] w-full min-w-0 max-w-full flex-col justify-end overflow-hidden rounded-[20px] bg-muted">
+                <article className="card-lift group relative isolate flex aspect-[4/5] min-h-[440px] w-full min-w-0 max-w-full flex-col justify-end overflow-hidden rounded-[20px] bg-muted">
                   <img
                     src={item.image}
                     alt={item.imageAlt}
@@ -90,7 +90,7 @@ export function Specialties() {
                     height={900}
                     loading="lazy"
                     decoding="async"
-                    className="absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-1000 ease-calm group-hover:scale-[1.04]"
+                    className="absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-700 ease-calm group-hover:scale-[1.04]"
                   />
                   <div aria-hidden="true" className="bg-scrim-card absolute inset-0 -z-10" />
                   <span className="type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full bg-card px-3 text-foreground shadow-sm">

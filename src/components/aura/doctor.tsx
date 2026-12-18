@@ -27,7 +27,7 @@ export function Doctor() {
           </div>
         </div>
 
-        <div className="reveal flex flex-col gap-8 lg:col-span-7" style={revealDelay(120)}>
+        <div className="reveal flex flex-col gap-8 lg:col-span-7" style={revealDelay(80)}>
           <div className="flex max-w-xl flex-col gap-4">
             <span className="type-eyebrow text-muted-foreground hidden lg:block">
               Quem cuida de você

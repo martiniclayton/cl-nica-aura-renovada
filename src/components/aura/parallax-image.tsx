@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 /** Share of the frame's height the photo extends beyond it on each side. */
-const OVERSCAN = 0.15;
+const OVERSCAN = 0.06;
 
 /**
  * Background photo that drifts slower than the page while its frame crosses
@@ -27,7 +27,8 @@ export function ParallaxImage({
     const image = imageRef.current;
     const frame = image?.parentElement;
     if (!image || !frame) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches) return;
 
     let request = 0;
     const update = () => {
@@ -43,12 +44,18 @@ export function ParallaxImage({
       if (request === 0) request = window.requestAnimationFrame(update);
     };
 
+    const onMotionChange = () => {
+      if (reducedMotion.matches) image.style.transform = "";
+    };
+
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    reducedMotion.addEventListener("change", onMotionChange);
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      reducedMotion.removeEventListener("change", onMotionChange);
       if (request !== 0) window.cancelAnimationFrame(request);
     };
   }, []);
@@ -63,7 +70,7 @@ export function ParallaxImage({
       width={width}
       height={height}
       className={cn(
-        "absolute inset-x-0 -top-[15%] -z-20 h-[130%] w-full object-cover will-change-transform",
+        "absolute inset-x-0 -top-[7%] -z-20 h-[114%] w-full object-cover will-change-transform",
         className,
       )}
     />

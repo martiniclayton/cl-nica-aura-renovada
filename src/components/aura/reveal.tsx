@@ -1,19 +1,28 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 
 const SELECTOR = ".reveal, .reveal-mask, .reveal-group";
-const GROUP_CLEANUP_MS = 2600;
+const GROUP_CLEANUP_MS = 1600;
+
+/** Stagger padrão do sistema de motion Aura. */
+export const REVEAL_STAGGER_MS = 80;
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Stagger helper: `style={revealDelay(index * 80)}` on a `.reveal` / `.reveal-mask` element. */
+/**
+ * Stagger helper: `style={revealDelay(index * REVEAL_STAGGER_MS)}` on a
+ * `.reveal` / `.reveal-mask` / `.hero-rise` element. Values snap to the
+ * 80ms grid so the whole site keeps one rhythm.
+ */
 export function revealDelay(ms: number): CSSProperties {
-  return { "--reveal-delay": `${ms}ms` } as CSSProperties;
+  const snapped = Math.round(ms / REVEAL_STAGGER_MS) * REVEAL_STAGGER_MS;
+  return { "--reveal-delay": `${snapped}ms` } as CSSProperties;
 }
 
 /**
  * Scroll reveal, once per element. Elements with `.reveal` (fade up) or
  * `.reveal-mask` (bottom-to-top mask) animate the first time they enter the
- * viewport; `.reveal-mask` children of a `.reveal-group` animate together when
+ * viewport (fade + rise; mask children add a leve scale); `.reveal-mask`
+ * children of a `.reveal-group` animate together when
  * the group enters. Styles live in src/styles.css. Anything already on screen
  * when the page loads stays visible, so nothing flashes, and visitors who
  * prefer reduced motion (or have no script) always see the content.

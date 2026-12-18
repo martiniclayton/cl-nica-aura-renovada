@@ -128,7 +128,7 @@ export function Marquee({
           className={
             draggable
               ? "flex w-max cursor-grab touch-pan-y will-change-transform select-none data-[dragging=true]:cursor-grabbing"
-              : "marquee-track flex w-max hover:[animation-play-state:paused] data-[paused=true]:[animation-play-state:paused]"
+              : "marquee-track flex w-max hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] data-[paused=true]:[animation-play-state:paused]"
           }
         >
           <div className="flex shrink-0">{children(false)}</div>
@@ -145,7 +145,7 @@ export function Marquee({
         onClick={() => setPlaying((value) => !value)}
         aria-label={playing ? `Pausar ${label}` : `Retomar ${label}`}
         className={cn(
-          "absolute flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-card/85 text-foreground backdrop-blur-md transition-colors duration-200 hover:bg-card focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:hidden",
+          "absolute flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-card/85 text-foreground backdrop-blur-md transition-[background-color,transform] duration-300 ease-calm hover:bg-card focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-safe:active:scale-95 motion-reduce:hidden",
           buttonClassName,
         )}
       >
