@@ -12,14 +12,14 @@ describe("HeroVideo", () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
 
     render(
-      <HeroVideo src="/media/hero.mp4" poster="/media/hero-poster.jpg" label="Vídeo do hero" />,
+      <HeroVideo src="/media/hero-aura-20261219.mp4" poster="/media/hero-aura-20261219-poster.jpg" label="Vídeo do hero" />,
     );
     const poster = screen.getByTestId("hero-poster");
     const video = screen.getByTestId("hero-video");
 
     expect(poster).toBeVisible();
-    expect(poster).toHaveAttribute("src", "/media/hero-poster.jpg");
-    expect(video).toHaveAttribute("poster", "/media/hero-poster.jpg");
+    expect(poster).toHaveAttribute("src", "/media/hero-aura-20261219-poster.jpg");
+    expect(video).toHaveAttribute("poster", "/media/hero-aura-20261219-poster.jpg");
     expect(video).toHaveProperty("muted", true);
     expect(video).toHaveAttribute("loop");
     expect(video).toHaveAttribute("playsinline");
@@ -40,7 +40,7 @@ describe("HeroVideo", () => {
     );
 
     render(
-      <HeroVideo src="/media/hero.mp4" poster="/media/hero-poster.jpg" label="Vídeo do hero" />,
+      <HeroVideo src="/media/hero-aura-20261219.mp4" poster="/media/hero-aura-20261219-poster.jpg" label="Vídeo do hero" />,
     );
 
     expect(screen.getByTestId("hero-video")).toHaveClass("opacity-100");
